@@ -1,4 +1,5 @@
 # 1.0.0
+- Nécessite la version 3.0.0 du système co2
 - Dommages et fiches : intégration des types de dommages, RD par type et affinités
 - Fiches d'acteur : les onglets non sélectionnés sont lisibles en thème sombre (#17)
 
