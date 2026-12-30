@@ -1,4 +1,4 @@
-import { buildStatusEffects } from "./statuses.mjs"
+import { addResolverStatuses, buildStatusEffects } from "./statuses.mjs"
 import { COC2_SIZE_LABELS } from "./encounters.mjs"
 import { FEATURE_SUBTYPES_COC2 } from "./items.mjs"
 
@@ -108,6 +108,9 @@ export function hideMagicUI() {
 export function patchSystemConstants() {
   // Liste des états alignée sur le livre de règles COC2 : localisée et triée ensuite par le hook i18nInit du système
   CONFIG.statusEffects = buildStatusEffects(CONFIG.COC2BASE)
+
+  // États COC2 que les capacités peuvent infliger (liste « Inflige le(s) statut(s) » des effets supplémentaires)
+  addResolverStatuses(game.system.CONST.RESOLVER_ADDITIONAL_EFFECT_STATUS, CONFIG.COC2BASE)
 
   // En COC2, une cible immobilisée subit un critique automatique au contact. Le « bout portant »
   // reste arbitré manuellement : le moteur ne force ici que les actions explicitement de type melee.

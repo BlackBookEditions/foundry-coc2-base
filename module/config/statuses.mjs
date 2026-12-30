@@ -63,6 +63,23 @@ export const STATE_TEST_MALUS = {
 }
 
 /**
+ * Ajoute les états propres à COC2 (Asphyxié, Fatigué, Épuisé) à la liste « Inflige le(s) statut(s) » des
+ * effets supplémentaires (SYSTEM.RESOLVER_ADDITIONAL_EFFECT_STATUS), qui ne connaît que les états de COF2 (#18).
+ * L'objet du système est complété en place : c'est lui que les schémas des résolveurs et des messages
+ * référencent dans `choices`, une copie ne serait pas vue. Les états COF2 retirés du livre restent des
+ * valeurs valides (données existantes) : ils sont seulement masqués dans les fiches (hooks/item-sheets.mjs).
+ * Les états de l'échelle de santé n'y figurent pas : ils sont posés par l'échelle elle-même.
+ * @param {object} resolverStatuses Liste du système, complétée en place
+ * @param {object} profile          Profil du module (CONFIG.COC2BASE), surchargeable par un module d'univers
+ */
+export function addResolverStatuses(resolverStatuses, profile = CONFIG.COC2BASE) {
+  const additionalStatusEffects = profile.additionalStatusEffects ?? COC2_STATUS_EFFECTS
+  for (const { id } of additionalStatusEffects) {
+    resolverStatuses[id] ??= { id, label: `COC2BASE.status.${id}` }
+  }
+}
+
+/**
  * Reconstruit la liste des statuts pour COC2 : retire les états absents du livre de règles, réécrit
  * les malus des états conservés, puis ajoute les états propres à COC2 et ceux de l'échelle de santé.
  * Les entrées modifiées sont recopiées et non mutées : le tableau du système reste intact, désactiver

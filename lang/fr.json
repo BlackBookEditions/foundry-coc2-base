@@ -1,4 +1,11 @@
 {
+  "CO": {
+    "customStatus": {
+      "asphyxie": "Asphyxié",
+      "fatigue": "Fatigué",
+      "epuise": "Épuisé"
+    }
+  },
   "COC2BASE": {
     "currency": {
       "usd": "Dollars"

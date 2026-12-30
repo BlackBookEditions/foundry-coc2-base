@@ -1,6 +1,7 @@
 import { checkboxField, numberField } from "../helpers/form-fields.mjs"
 import { computeAutoCriticalBonus } from "../config/combat.mjs"
 import { FEATURE_SUBTYPES_COC2 } from "../config/items.mjs"
+import { REMOVED_STATUS_IDS } from "../config/statuses.mjs"
 
 /*
  * Adaptation des fiches d'item du système co2 aux règles COC2, par retouche du DOM au rendu.
@@ -192,4 +193,38 @@ export function onRenderAttackSheet(application, element, context, options) {
   const properties = element.querySelector("fieldset.properties")
   if (!properties) return
   properties.insertAdjacentHTML("beforeend", criticalBonusFormGroup(item.system.criticalBonus, item.system.displayValues.damage, context.locked))
+}
+
+/**
+ * Toutes les fiches d'item : la liste « Inflige le(s) statut(s) » des effets supplémentaires ne propose plus
+ * les états de COF2 absents du livre COC2 (Affaibli, Étourdi, Invalide, Paralysé) (#18). Comme pour les
+ * sous-types, un état déjà choisi sur l'item reste affiché, pour que la valeur ne disparaisse pas en silence.
+ * La liste est ensuite triée par libellé, « Autre » en dernier : les états COC2 ajoutés à la fin de la liste
+ * du système (config/statuses.mjs#addResolverStatuses) s'y rangent à leur place alphabétique.
+ * Le multi-select de Foundry déplace ses <option> dans sa liste déroulante interne : on les y retouche.
+ */
+export function onRenderItemSheet(application, element, context, options) {
+  const removedIds = CONFIG.COC2BASE.removedStatusIds ?? REMOVED_STATUS_IDS
+  for (const multiSelect of element.querySelectorAll('multi-select[name$=".additionalEffect.statuses"]')) {
+    const selected = multiSelect.value ?? []
+    for (const id of removedIds) {
+      if (selected.includes(id)) continue
+      multiSelect.querySelector(`option[value="${id}"]`)?.remove()
+    }
+    sortStatusOptions(multiSelect)
+  }
+}
+
+/**
+ * Trie par libellé les options d'une liste de statuts, l'option « Autre » (other) restant en dernier.
+ * L'option vide de tête, ajoutée par le multi-select, reste en tête.
+ * @param {HTMLElement} multiSelect Élément multi-select de la liste des statuts
+ */
+function sortStatusOptions(multiSelect) {
+  const options = [...multiSelect.querySelectorAll("option")].filter((option) => option.value)
+  if (options.length < 2) return
+  const parent = options[0].parentElement
+  const rank = (option) => (option.value === "other" ? 1 : 0)
+  options.sort((a, b) => rank(a) - rank(b) || a.textContent.localeCompare(b.textContent, game.i18n.lang))
+  parent.append(...options)
 }
