@@ -85,50 +85,10 @@
       {{/if}}
     </div>
 
-    <!-- DR -->
-    <div class="sidebar-section dr-section">
-      <div class="sidebar-section-header">
-        <div class="sidebar-label dr-label">
-          <h4>{{localize "CO.ui.dr"}}</h4>
-        </div>
-        {{#if viewLimited}}
-          <div class="dr-base labelled-field">
-            <i class="fas fa-fw fa-universal-access"></i>??
-          </div>
-        {{else}}
-          <div class="dr-base labelled-field" data-tooltip="{{combat.dr.tooltipValue}}">
-            <i class="fas fa-fw fa-universal-access"></i>
-            {{combat.dr.value}}
-          </div>
-        {{/if}}
-      </div>
-      {{#if unlocked}}
-        <div class="sidebar-section-content">
-          <div class="field">
-            <input
-              class="dr-base"
-              type="number"
-              name="system.combat.dr.base"
-              value="{{combat.dr.base}}"
-              data-dtype="Number"
-              placeholder="0"
-              readonly
-              data-tooltip="{{combat.dr.tooltipBase}}"
-            />
-            <span class="slash">/</span>
-            <input
-              class="dr-bonus"
-              type="text"
-              name="system.combat.dr.bonuses.sheet"
-              value="{{numberFormat combat.dr.bonuses.sheet decimals=0 sign=true}}"
-              data-dtype="Number"
-              placeholder="0"
-              data-tooltip="{{localize 'CO.label.long.bonus'}}"
-            />
-          </div>
-        </div>
-      {{/if}}
-    </div>
+    {{!-- Défenses (co2 3.0.0) : RD globale, RD par type, résistances, immunités et vulnérabilités, avec leurs
+          boutons d'édition. La RD de base n'est pas saisissable (drBaseEditable absent) : celle des personnages
+          vient des protections retenues, comme avant ; seul le bonus de fiche se saisit. --}}
+    {{> "systems/co2/templates/actors/shared/damage-traits.hbs"}}
 
     {{#if isCreature}}
       {{#unless viewLimited}}

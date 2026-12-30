@@ -398,6 +398,15 @@
     }
   }
 
+  /* Déplacement à droite de la CG, sur le reste de la ligne. Depuis co2 3.0.0, le bloc des défenses occupe
+     toute la largeur : la CG (2 colonnes sur 6) se retrouve seule sur sa ligne, et le déplacement, que co2
+     étale sur les 6 colonnes, la complète. Sélecteur d'adjacence : la section États, qui porte aussi la
+     classe speed-section, garde toute la largeur. */
+  .sidebar-section.cg-section + .sidebar-section.speed-section {
+    grid-column: auto / span 4;
+    margin-top: 0;
+  }
+
   /* Bouton de repos hebdomadaire, à côté de la capacité de guérison dans la barre latérale */
   .cg-rest {
     margin-left: 4px;

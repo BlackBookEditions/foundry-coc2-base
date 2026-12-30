@@ -895,6 +895,10 @@
      un texte --co-surface, puis rattrape la couleur du texte section par section (melee, init, armor…).
      Sans cette règle, la valeur et l'icône de nos deux sections restent invisibles, écrites sur un fond
      de la même couleur. Le BDM prend la couleur des dommages, la CG celle de la santé. */
+  /* Déplacement à droite de la CG, sur le reste de la ligne. Depuis co2 3.0.0, le bloc des défenses occupe
+     toute la largeur : la CG (2 colonnes sur 6) se retrouve seule sur sa ligne, et le déplacement, que co2
+     étale sur les 6 colonnes, la complète. Sélecteur d'adjacence : la section États, qui porte aussi la
+     classe speed-section, garde toute la largeur. */
   /* Bouton de repos hebdomadaire, à côté de la capacité de guérison dans la barre latérale */
   /* Compteur des traits distinctifs, injecté en tête de l'onglet Biographie (réutilise le style .notification du système) */
   /* Compteur des plafonds de création, injecté dans l'onglet Voies sous les notifications d'XP du système */
@@ -1198,6 +1202,10 @@
 .co.actor.coc2 .sidebar-section.cg-section .field,
 .co.actor.coc2 .sidebar-section.cg-section .labelled-field {
   color: var(--co-stat-health);
+}
+.co.actor.coc2 .sidebar-section.cg-section + .sidebar-section.speed-section {
+  grid-column: auto / span 4;
+  margin-top: 0;
 }
 .co.actor.coc2 .cg-rest {
   margin-left: 4px;
