@@ -20,6 +20,7 @@
 - Compendium, voie des arts et des artisanats : les quatre talents donnent aussi leur +5 aux tests de pratique, en CHA ou en AGI selon la discipline
 - Compendium, voie de la survie : Explorateur, Baroudeur et Guide donnent +5 aux tests de survie (PER) dans leur milieu hostile
 - Compendium, Cambrioleur : +5 en INT pour identifier serrures et coffres et analyser les systèmes de sécurité
+- Compendium, Entraîné (armes de contact, armes à distance) : action à activer « Arme de prédilection », +2 à l'ATC ou à l'ATD
 
 # 0.9.4
 - Rencontre : l'état « Mort » posé quand toute l'échelle de santé est cochée est retiré dès qu'un échelon est décoché ; l'échelle ne reste plus affichée entièrement cochée (#3, #4)

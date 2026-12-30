@@ -8,6 +8,33 @@ system:
   rank: 2
   learned: false
   path: Compendium.coc2-base.coc2-objets-sans-description.Item.kVE494ri6jr6cGb8
+  actions:
+    - source: Compendium.coc2-base.coc2-objets-sans-description.Item.xAHyE8QhZADsiUwR
+      indice: 0
+      label: 'Arme de prédilection'
+      chatFlavor: ''
+      img: icons/svg/upgrade.svg
+      type: buff
+      actionType: none
+      properties:
+        activable: true
+        temporary: true
+        noChargesUsed: false
+        visible: false
+        enabled: false
+        noManaCost: false
+      conditions:
+        - predicate: isLearned
+      modifiers:
+        - type: capacity
+          source: Compendium.coc2-base.coc2-objets-sans-description.Item.xAHyE8QhZADsiUwR
+          subtype: combat
+          target: ranged
+          value: '+2'
+          apply: self
+          additionalInfos: 'Arme de prédilection'
+          choiceGroup: 0
+      resolvers: []
 effects: []
 sort: 200000
 ownership:
