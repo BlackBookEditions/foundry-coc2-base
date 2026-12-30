@@ -100,6 +100,28 @@
   color: var(--co-text-light);
 }
 
+// Onglets des fiches d'acteur : posés sur le parchemin clair dans les deux thèmes (style/sheet.less).
+// co2 ne colore que l'onglet actif ; les autres gardent --color-text-secondary de Foundry, clair en thème
+// sombre, donc illisible sur le parchemin (#17). Survol compris : Foundry y met --color-text-primary.
+// Le libellé est un <span> (templates/generic/tab-navigation.hbs du cœur) que co2 colore lui-même en
+// thème sombre (.theme-dark .co span) : il faut le viser directement, l'héritage depuis <a> ne suffit pas.
+// L'onglet actif passe en blanc pur sur le fond gris (co2 le met en --co-surface, crème), et la lueur que
+// Foundry ajoute à l'onglet actif et au survol (text-shadow 10px en --color-shadow-primary, orangée en thème
+// sombre) est retirée : elle brouillait le libellé.
+.co.actor.coc2 .sheet-tabs [data-tab] {
+  text-shadow: none;
+
+  &,
+  span {
+    color: var(--co-text-dark);
+  }
+
+  &.active,
+  &.active span {
+    color: #fff;
+  }
+}
+
 /* Contenu des onglets en mode lecture seule.
    Le fond du contenu est --co-window-content (translucide) : posé sur le cadre CLAIR de Foundry en
    thème clair, il donne un gris moyen où le texte sombre reste lisible (comportement voulu) ; posé

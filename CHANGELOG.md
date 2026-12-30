@@ -1,5 +1,6 @@
-# 0.9.5
+# 1.0.0
 - Dommages et fiches : intégration des types de dommages, RD par type et affinités
+- Fiches d'acteur : les onglets non sélectionnés sont lisibles en thème sombre (#17)
 
 # 0.9.4
 - Rencontre : l'état « Mort » posé quand toute l'échelle de santé est cochée est retiré dès qu'un échelon est décoché ; l'échelle ne reste plus affichée entièrement cochée (#3, #4)
