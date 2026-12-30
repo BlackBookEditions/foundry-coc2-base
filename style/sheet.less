@@ -138,8 +138,12 @@
 
     /* clip-path rogne bordures et ombres : la distinction des échelons passe par le fond */
     .health-step {
+      /* Les échelons se partagent la largeur du ruban, quel que soit leur nombre (jusqu'à 40 et plus).
+         Plancher fixe, relatif au numéro et non au ruban : en deçà, le ruban défile (overflow-x du parent)
+         au lieu de rogner les derniers échelons. Un minimum en % du ruban (ancien 94% / 20) bornait
+         l'affichage à ~21 échelons quelle que soit la largeur de la fenêtre (#15). */
       flex: 1 1 0;
-      min-width: calc(94% / 20);
+      min-width: 2.4em;
       overflow: hidden;
       /* Dimensions relatives à la taille du numéro ; height == line-height le centre verticalement */
       font-size: 0.7rem;

@@ -2,6 +2,7 @@
 - Nécessite la version 3.0.0 du système co2
 - Fiches de personnage et de rencontre : la barre latérale affiche le bloc des défenses de co2 3.0.0 (RD globale et par type, résistances, immunités, vulnérabilités), modifiable depuis la fiche
 - Fiches d'acteur : les onglets non sélectionnés sont lisibles en thème sombre (#17)
+- Échelle de santé : tous les échelons s'affichent au-delà de 20 (personnage, rencontre, groupe) ; ils se partagent la largeur du ruban, qui ne défile plus que si la fenêtre est trop étroite (#15)
 - Formules : la TAI de l'acteur (1 Minuscule à 7 Gigantesque) est disponible sous `@tai`, et les DM de sa TAI (1d6 pour Moyen) sous `@taidm` : le Piétinement s'écrit `@taidm + @for` (#19)
 - Effets supplémentaires des capacités : la liste « Inflige le(s) statut(s) » propose les états COC2 Asphyxié, Fatigué et Épuisé, et ne propose plus les états COF2 absents du livre (Affaibli, Étourdi, Invalide, Paralysé) (#18)
 - Modificateurs de combat : nouvelles cibles « Bonus critique (contact) » et « Bonus critique (distance) », ajoutées au BC de l'arme sur une réussite critique et dans `@bc` ; Fin bretteur, Disciple (+AGI au contact) et Sniper (+PER à distance) ajoutent désormais leur caractéristique au BC, comme le prévoit le livre (#14)
