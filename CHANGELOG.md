@@ -3,7 +3,7 @@
 - Fiches de personnage et de rencontre : la barre latérale affiche le bloc des défenses de co2 3.0.0, réduit à la RD globale et par type, modifiable depuis la fiche ; le Déplacement prend place à droite de la CG
 - Fiches d'acteur : les onglets non sélectionnés sont lisibles en thème sombre (#17)
 - Échelle de santé : tous les échelons s'affichent au-delà de 20 (personnage, rencontre, groupe) ; ils se partagent la largeur du ruban, qui ne défile plus que si la fenêtre est trop étroite (#15)
-- Portée des armes : les fiches d'équipement et d'attaque proposent les portées relatives du livre (Au contact, Courte, Moyenne, Longue, Très longue, LdR p. 96) au lieu d'une valeur et d'une unité ; la liste des attaques de la rencontre affiche la portée par son nom (#5)
+- Portée des armes : les fiches d'équipement et d'attaque proposent les portées relatives du livre (Au contact, Courte, Moyenne, Longue, Très longue, LdR p. 96) au lieu d'une valeur et d'une unité ; la liste des attaques de la rencontre affiche la portée par son nom (#5) ; un module d'univers peut revenir aux portées chiffrées par `CONFIG.COC2BASE.rangeCategories = null`
 - Fiche d'arme : les champs « Qualités » et « Spécial », sans aucun choix en COC2, ne sont plus affichés
 - Fiches d'équipement et de contenant : le poids et la rareté, absents des règles COC2, ne sont plus affichés ; le cadre « Poids et Valeur » devient « Valeur »
 - Modificateurs de combat : nouvelles cibles « Bonus critique (contact) » et « Bonus critique (distance) », ajoutées au BC de l'arme sur une réussite critique et dans `@bc` ; Fin bretteur, Disciple (+AGI au contact) et Sniper (+PER à distance) ajoutent désormais leur caractéristique au BC, comme le prévoit le livre (#14)

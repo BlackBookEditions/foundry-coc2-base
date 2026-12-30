@@ -61,6 +61,10 @@ CONFIG.COC2BASE = {
   // le livre COC2 ne connaissant que la RD. Lues au rendu des fiches, donc modifiables à tout moment
   // (ex. delete CONFIG.COC2BASE.hiddenDamageTraitModes.immunities pour rétablir les immunités).
   hiddenDamageTraitModes: config.HIDDEN_DAMAGE_TRAIT_MODES,
+  // Portées relatives des armes (Au contact… Très longue) proposées à la place de la valeur et de l'unité de co2.
+  // Lues au rendu des fiches. null (ou liste vide) rétablit le champ numérique de co2 (cf. cth-base, dont le
+  // livre chiffre les portées en mètres) ; les libellés, distances et bornes restent modifiables.
+  rangeCategories: config.RANGE_CATEGORIES,
   /**
    * Seconde échelle (« Échelle ») : compteur avec libellé de palier affiché sur la fiche, SANS statut de
    * token (rien dans CONFIG.statusEffects). Masquée par défaut : son affichage est commandé par le réglage

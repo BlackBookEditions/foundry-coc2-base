@@ -62,10 +62,12 @@ export const RANGE_CATEGORIES = [
  * Classe de portée d'une distance en mètres : la première dont la borne haute la contient, la plus longue
  * au-delà de 400 m. Une valeur saisie à la main (30 m) se range ainsi dans sa classe (Courte).
  * @param {number|null|undefined} value Portée en mètres
- * @returns {object|null} Entrée de RANGE_CATEGORIES, null sans portée saisie
+ * @param {object[]} [categories=RANGE_CATEGORIES] Classes de portée, par ordre croissant
+ * @returns {object|null} Entrée de categories, null sans portée saisie ou sans classes
  */
-export function getRangeCategory(value) {
+export function getRangeCategory(value, categories = RANGE_CATEGORIES) {
+  if (!categories?.length) return null
   if (value === null || value === undefined || value === "" || Number.isNaN(Number(value))) return null
   const meters = Math.max(0, Number(value))
-  return RANGE_CATEGORIES.find((category) => meters <= category.max) ?? RANGE_CATEGORIES.at(-1)
+  return categories.find((category) => meters <= category.max) ?? categories.at(-1)
 }

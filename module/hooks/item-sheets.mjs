@@ -1,6 +1,6 @@
 import { checkboxField, numberField } from "../helpers/form-fields.mjs"
 import { computeAutoCriticalBonus } from "../config/combat.mjs"
-import { FEATURE_SUBTYPES_COC2, RANGE_CATEGORIES, getRangeCategory } from "../config/items.mjs"
+import { FEATURE_SUBTYPES_COC2, getRangeCategory } from "../config/items.mjs"
 import { REMOVED_STATUS_IDS } from "../config/statuses.mjs"
 
 /*
@@ -171,11 +171,14 @@ function applyWeaponCriticalBonus(element, item, context) {
  * de classe : l'option de sa classe porte sa valeur exacte, pour que la soumission du formulaire ne la réécrive pas.
  */
 function applyRangeSelect(element, item) {
+  // Désactivable par un module d'univers (cth-base : portées chiffrées en mètres) : CONFIG.COC2BASE.rangeCategories = null
+  const categories = CONFIG.COC2BASE.rangeCategories
+  if (!categories?.length) return
   const valueInput = element.querySelector('input[name="system.range.value"]')
   if (!valueInput) return
   const unitInput = element.querySelector('[name="system.range.unit"]')
   const source = item._source.system.range ?? {}
-  const current = getRangeCategory(source.value)
+  const current = getRangeCategory(source.value, categories)
   const locked = valueInput.disabled || valueInput.readOnly
 
   const select = document.createElement("select")
@@ -183,7 +186,7 @@ function applyRangeSelect(element, item) {
   select.disabled = locked
   select.dataset.tooltip = game.i18n.localize("COC2BASE.range.hint")
   select.add(new Option(game.i18n.localize("COC2BASE.range.none"), "", false, current === null))
-  for (const category of RANGE_CATEGORIES) {
+  for (const category of categories) {
     const value = category === current ? source.value : category.max
     const label = `${game.i18n.localize(category.label)} (${category.distance})`
     const option = new Option(label, String(value), false, category === current)
@@ -339,11 +342,13 @@ export function onRenderDamageTraitsDialog(application, element) {
  * On y substitue le nom de la classe de portée, la distance passant en infobulle (#5).
  */
 export function onRenderEncounterSheet(application, element) {
+  const categories = CONFIG.COC2BASE.rangeCategories
+  if (!categories?.length) return
   const actor = application.document
   for (const row of element.querySelectorAll("li.attack[data-item-id]")) {
     const attack = actor.items.get(row.dataset.itemId)
     if (!attack?.system.hasRange) continue
-    const category = getRangeCategory(attack.system.range.value)
+    const category = getRangeCategory(attack.system.range.value, categories)
     const title = row.querySelector(".attack-name")
     if (!category || !title) continue
     const text = `(${attack.system.range.value} ${attack.system.range.unit ?? ""})`
