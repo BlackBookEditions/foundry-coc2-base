@@ -2,6 +2,7 @@
 - Nécessite la version 3.0.0 du système co2
 - Dommages et fiches : intégration des types de dommages, RD par type et affinités
 - Fiches d'acteur : les onglets non sélectionnés sont lisibles en thème sombre (#17)
+- Formules : la TAI de l'acteur (1 Minuscule à 7 Gigantesque) est disponible sous `@tai`, et les DM de sa TAI (1d6 pour Moyen) sous `@taidm` : le Piétinement s'écrit `@taidm + @for` (#19)
 
 # 0.9.4
 - Rencontre : l'état « Mort » posé quand toute l'échelle de santé est cochée est retiré dès qu'un échelon est décoché ; l'échelle ne reste plus affichée entièrement cochée (#3, #4)

@@ -57,16 +57,17 @@ export const ENCOUNTER_ARCHETYPES = {
  * créatures). Les clés sont celles de SYSTEM.SIZES, seuls les libellés changent en COC2 (cf.
  * COC2_SIZE_LABELS). DEF et Init. partagent une valeur unique (defInit).
  * healthScale : fourchette [min, max] recommandée, le pré-remplissage retenant le minimum.
+ * tai : valeur de TAI de la table (1 Minuscule à 7 Gigantesque), exposée aux formules sous `@tai`.
  * maxPerAbility : plafond par caractéristique ; null = aucun plafond (Gigantesque, « 12 et + »).
  */
 export const CREATURE_SIZES = {
-  tiny: { id: "tiny", abilityPoints: 0, maxPerAbility: 0, meleeDamage: "", defInit: 18, stealth: 10, healthScale: [1, 1] },
-  verySmall: { id: "verySmall", abilityPoints: 2, maxPerAbility: 2, meleeDamage: "1d2", defInit: 16, stealth: 5, healthScale: [4, 8] },
-  small: { id: "small", abilityPoints: 4, maxPerAbility: 4, meleeDamage: "1d4", defInit: 14, stealth: 2, healthScale: [12, 16] },
-  medium: { id: "medium", abilityPoints: 6, maxPerAbility: 6, meleeDamage: "1d6", defInit: 12, stealth: 0, healthScale: [20, 24] },
-  large: { id: "large", abilityPoints: 8, maxPerAbility: 8, meleeDamage: "1d8", defInit: 10, stealth: -2, healthScale: [28, 36] },
-  huge: { id: "huge", abilityPoints: 10, maxPerAbility: 10, meleeDamage: "1d10", defInit: 8, stealth: -5, healthScale: [40, 56] },
-  colossal: { id: "colossal", abilityPoints: 12, maxPerAbility: null, meleeDamage: "1d12", defInit: 6, stealth: -10, healthScale: [60, 60] },
+  tiny: { id: "tiny", tai: 1, abilityPoints: 0, maxPerAbility: 0, meleeDamage: "", defInit: 18, stealth: 10, healthScale: [1, 1] },
+  verySmall: { id: "verySmall", tai: 2, abilityPoints: 2, maxPerAbility: 2, meleeDamage: "1d2", defInit: 16, stealth: 5, healthScale: [4, 8] },
+  small: { id: "small", tai: 3, abilityPoints: 4, maxPerAbility: 4, meleeDamage: "1d4", defInit: 14, stealth: 2, healthScale: [12, 16] },
+  medium: { id: "medium", tai: 4, abilityPoints: 6, maxPerAbility: 6, meleeDamage: "1d6", defInit: 12, stealth: 0, healthScale: [20, 24] },
+  large: { id: "large", tai: 5, abilityPoints: 8, maxPerAbility: 8, meleeDamage: "1d8", defInit: 10, stealth: -2, healthScale: [28, 36] },
+  huge: { id: "huge", tai: 6, abilityPoints: 10, maxPerAbility: 10, meleeDamage: "1d10", defInit: 8, stealth: -5, healthScale: [40, 56] },
+  colossal: { id: "colossal", tai: 7, abilityPoints: 12, maxPerAbility: null, meleeDamage: "1d12", defInit: 6, stealth: -10, healthScale: [60, 60] },
 }
 
 /**

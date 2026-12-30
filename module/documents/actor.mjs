@@ -3,6 +3,7 @@ import { getStateSkillBonuses } from "../config/statuses.mjs"
 import { getSecondScaleSkillBonuses } from "../config/second-scale.mjs"
 import { getAgeBracket } from "../config/character.mjs"
 import { MINIMUM_DAMAGE } from "../config/combat.mjs"
+import { CREATURE_SIZES, getCreatureSize } from "../config/encounters.mjs"
 
 /**
  * Document Actor COC2 : adapte le document COF2 aux règles de Chroniques Oubliées Contemporain
@@ -14,6 +15,10 @@ export default class COC2Actor extends COActor {
    * Repli à 0 pour les créatures, qui n'ont ni BDM ni CG : une variable absente n'est pas remplacée
    * par Roll.replaceFormulaData, le terme resterait dans la formule et casserait le jet si une arme
    * de personnage leur était confiée.
+   * Expose aussi la TAI (1 à 7, table des créatures) sous `@tai`, et les DM de cette TAI (colonne DM
+   * de la table, 1d6 pour Moyen) sous `@taidm`, pour les capacités dont les DM en dépendent : le
+   * Piétinement des créatures sauvages s'écrit « @taidm + @for » (#19). Repli sur la taille Moyenne
+   * quand la taille n'est pas renseignée ; `@taidm` vaut 0 pour Minuscule, qui n'inflige pas de DM.
    * @inheritDoc
    */
   getRollData() {
@@ -21,6 +26,9 @@ export default class COC2Actor extends COActor {
     rollData.bdm = this.type === "character" ? this.system.attributes.bdm.value : 0
     rollData.cg = this.type === "character" ? this.system.attributes.cg.value : 0
     rollData.bc = this.referenceCriticalBonus
+    const size = getCreatureSize(this.system) ?? CREATURE_SIZES.medium
+    rollData.tai = size.tai
+    rollData.taidm = size.meleeDamage || "0"
     return rollData
   }
 
