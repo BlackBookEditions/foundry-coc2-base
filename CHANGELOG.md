@@ -7,6 +7,7 @@
 - Modificateurs de combat : nouvelles cibles « Bonus critique (contact) » et « Bonus critique (distance) », ajoutées au BC de l'arme sur une réussite critique et dans `@bc` ; Fin bretteur, Disciple (+AGI au contact) et Sniper (+PER à distance) ajoutent désormais leur caractéristique au BC, comme le prévoit le livre (#14)
 - Critique automatique : une attaque au contact contre une cible inconsciente est une réussite critique automatique, comme contre une cible immobilisée (LdR p. 64)
 - Dommages : le minimum de 1 DM avant la RD est désormais appliqué par le système co2 3.0.0, la surcharge du module est retirée
+- Cartes de chat : sur une réussite critique, les dommages affichés pour chaque cible tiennent compte de la RD par type, des résistances, immunités et vulnérabilités, avec leurs badges
 
 # 0.9.4
 - Rencontre : l'état « Mort » posé quand toute l'échelle de santé est cochée est retiré dès qu'un échelon est décoché ; l'échelle ne reste plus affichée entièrement cochée (#3, #4)

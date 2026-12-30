@@ -39,11 +39,12 @@ export default class COC2ActionMessageData extends ActionMessageData {
 
       row.querySelectorAll(".multiplier-btn").forEach((btn) => btn.classList.toggle("active", parseFloat(btn.dataset.multiplier) === 1))
 
-      const dmgDisplay = row.querySelector(".target-damage")
-      if (!dmgDisplay) continue
+      // Recalcul complet de co2 3.0.0 : composantes typées, RD globale et par type, résistances, immunités,
+      // vulnérabilités, plancher de 1 DM et badges d'affinité, comme le fait le système pour ses propres lignes
+      const targetActor = fromUuidSync(tr.uuid)
       const drChecked = row.querySelector(".target-dr")?.checked ?? true
-      const targetDr = parseInt(row.dataset.targetDr) || 0
-      ActionMessageData.updateDamageDisplay(dmgDisplay, total, 1, drChecked, targetDr)
+      const critChecked = row.querySelector(".target-crit")?.checked ?? Boolean(tr.isCritical)
+      ActionMessageData.refreshRowDamageDisplay(row, message, targetActor, total, 1, drChecked, critChecked)
     }
   }
 }
