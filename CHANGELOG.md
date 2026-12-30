@@ -5,6 +5,7 @@
 - Formules : la TAI de l'acteur (1 Minuscule à 7 Gigantesque) est disponible sous `@tai`, et les DM de sa TAI (1d6 pour Moyen) sous `@taidm` : le Piétinement s'écrit `@taidm + @for` (#19)
 - Effets supplémentaires des capacités : la liste « Inflige le(s) statut(s) » propose les états COC2 Asphyxié, Fatigué et Épuisé, et ne propose plus les états COF2 absents du livre (Affaibli, Étourdi, Invalide, Paralysé) (#18)
 - Modificateurs de combat : nouvelles cibles « Bonus critique (contact) » et « Bonus critique (distance) », ajoutées au BC de l'arme sur une réussite critique et dans `@bc` ; Fin bretteur, Disciple (+AGI au contact) et Sniper (+PER à distance) ajoutent désormais leur caractéristique au BC, comme le prévoit le livre (#14)
+- Critique automatique : une attaque au contact contre une cible inconsciente est une réussite critique automatique, comme contre une cible immobilisée (LdR p. 64)
 
 # 0.9.4
 - Rencontre : l'état « Mort » posé quand toute l'échelle de santé est cochée est retiré dès qu'un échelon est décoché ; l'échelle ne reste plus affichée entièrement cochée (#3, #4)

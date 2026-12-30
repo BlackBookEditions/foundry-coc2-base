@@ -113,9 +113,10 @@ export function patchSystemConstants() {
   // États COC2 que les capacités peuvent infliger (liste « Inflige le(s) statut(s) » des effets supplémentaires)
   addResolverStatuses(game.system.CONST.RESOLVER_ADDITIONAL_EFFECT_STATUS, CONFIG.COC2BASE)
 
-  // En COC2, une cible immobilisée subit un critique automatique au contact. Le « bout portant »
-  // reste arbitré manuellement : le moteur ne force ici que les actions explicitement de type melee.
+  // En COC2, une cible immobilisée ou inconsciente subit un critique automatique au contact (LdR p. 64). Le
+  // « bout portant » reste arbitré manuellement : le moteur ne force ici que les actions explicitement de type melee.
   game.system.CONST.statusRules.incomingAttack.immobilized = { automaticCritical: ["melee"] }
+  game.system.CONST.statusRules.incomingAttack.unconscious = { automaticCritical: ["melee"] }
 
   // Bonus critique : cibles de modificateur au contact et à distance, pour les capacités qui l'augmentent.
   // Complété en place : le champ target des modificateurs valide ses valeurs sur cet objet (choices).
