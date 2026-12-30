@@ -177,7 +177,8 @@
       "protectionIgnoredWarning": "Protections non cumulables : seule « {retained} » est prise en compte. Écartée(s) : {ignored}.",
       "bcShort": "BC",
       "bcTooltip": "Bonus critique : dommages fixes ajoutés au jet sur une réussite critique. Laissé vide : {auto}, le maximum du dé de dommages.",
-      "bcFlavor": "BC"
+      "bcFlavor": "BC",
+      "value": "Valeur"
     },
     "age": {
       "label": "Tranche d'âge",

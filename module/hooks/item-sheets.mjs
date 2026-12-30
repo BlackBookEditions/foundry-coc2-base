@@ -223,12 +223,34 @@ function removeEmptyChoiceFields(element, item) {
 }
 
 /**
- * Fiche d'équipement : les trois retouches COC2, dans leur ordre historique. Chacune est isolée dans sa
+ * Poids et rareté : le livre COC2 ne connaît ni poids des objets, ni capacité de charge (l'encombrement est un
+ * malus d'armure, champ à part), ni rareté ; co2 se contente de les afficher. Les deux groupes sont retirés des
+ * fiches d'équipement et de contenant (la rareté n'existe que sur l'équipement), la valeur stockée est
+ * conservée. Le cadre « Poids et Valeur » ne garde que le prix et devient « Valeur ».
+ */
+function removeWeightAndRarity(element) {
+  element.querySelector('[name="system.weight.value"]')?.closest(".form-group")?.remove()
+  element.querySelector('[name="system.rarity"]')?.closest(".form-group")?.remove()
+  const legend = element.querySelector("fieldset.PoidsValeur > legend")
+  if (legend) legend.textContent = game.i18n.localize("COC2BASE.equipment.value")
+}
+
+/**
+ * Fiche de contenant : poids masqué, comme sur l'équipement.
+ */
+export function onRenderContainerSheet(application, element) {
+  removeWeightAndRarity(element)
+}
+
+/**
+ * Fiche d'équipement : les retouches COC2, dans leur ordre historique. Chacune est isolée dans sa
  * propre fonction pour qu'une sortie anticipée (champ absent, injection déjà faite) n'empêche pas les
  * suivantes de s'appliquer — c'était le comportement des trois hooks distincts d'origine.
  */
 export function onRenderEquipmentSheet(application, element, context, options) {
   const item = application.document
+
+  removeWeightAndRarity(element)
 
   if (["armor", "shield"].includes(item.system.subtype)) applyProtectionFields(element, item, context)
 
