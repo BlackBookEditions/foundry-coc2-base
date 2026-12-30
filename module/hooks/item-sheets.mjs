@@ -1,6 +1,6 @@
 import { checkboxField, numberField } from "../helpers/form-fields.mjs"
 import { computeAutoCriticalBonus } from "../config/combat.mjs"
-import { FEATURE_SUBTYPES_COC2 } from "../config/items.mjs"
+import { FEATURE_SUBTYPES_COC2, RANGE_CATEGORIES, getRangeCategory } from "../config/items.mjs"
 import { REMOVED_STATUS_IDS } from "../config/statuses.mjs"
 
 /*
@@ -164,6 +164,48 @@ function applyWeaponCriticalBonus(element, item, context) {
 }
 
 /**
+ * Portée des armes et des attaques à distance (#5) : la valeur et l'unité de co2 sont remplacées par la liste
+ * des portées relatives du livre (Au contact, Courte… Très longue). L'option retenue écrit la borne haute de la
+ * classe en mètres dans system.range.value, l'unité « m » et le nom de la classe dans system.range.details,
+ * comme le compendium. Une valeur saisie à la main (30 m) reste stockée telle quelle tant qu'on ne change pas
+ * de classe : l'option de sa classe porte sa valeur exacte, pour que la soumission du formulaire ne la réécrive pas.
+ */
+function applyRangeSelect(element, item) {
+  const valueInput = element.querySelector('input[name="system.range.value"]')
+  if (!valueInput) return
+  const unitInput = element.querySelector('[name="system.range.unit"]')
+  const source = item._source.system.range ?? {}
+  const current = getRangeCategory(source.value)
+  const locked = valueInput.disabled || valueInput.readOnly
+
+  const select = document.createElement("select")
+  select.name = "system.range.value"
+  select.disabled = locked
+  select.dataset.tooltip = game.i18n.localize("COC2BASE.range.hint")
+  select.add(new Option(game.i18n.localize("COC2BASE.range.none"), "", false, current === null))
+  for (const category of RANGE_CATEGORIES) {
+    const value = category === current ? source.value : category.max
+    const label = `${game.i18n.localize(category.label)} (${category.distance})`
+    const option = new Option(label, String(value), false, category === current)
+    option.dataset.details = game.i18n.localize(category.label)
+    select.add(option)
+  }
+
+  // Unité et nom de la classe, suivis par la liste. Une unité déjà saisie autre que « m » est conservée.
+  const unit = Object.assign(document.createElement("input"), { type: "hidden", name: "system.range.unit", value: source.unit || "m" })
+  const details = Object.assign(document.createElement("input"), { type: "hidden", name: "system.range.details", value: current ? game.i18n.localize(current.label) : "" })
+  unit.disabled = details.disabled = locked
+  // Avant la soumission du formulaire, déclenchée par le même évènement remonté jusqu'à lui
+  select.addEventListener("change", () => {
+    details.value = select.selectedOptions[0]?.dataset.details ?? ""
+  })
+
+  valueInput.replaceWith(select)
+  unitInput?.remove()
+  select.after(unit, details)
+}
+
+/**
  * Fiche d'équipement : les trois retouches COC2, dans leur ordre historique. Chacune est isolée dans sa
  * propre fonction pour qu'une sortie anticipée (champ absent, injection déjà faite) n'empêche pas les
  * suivantes de s'appliquer — c'était le comportement des trois hooks distincts d'origine.
@@ -179,7 +221,10 @@ export function onRenderEquipmentSheet(application, element, context, options) {
     element.querySelector('[name="system.martialCategory"]')?.closest(".form-group")?.remove()
   }
 
-  if (item.system.subtype === "weapon") applyWeaponCriticalBonus(element, item, context)
+  if (item.system.subtype === "weapon") {
+    applyWeaponCriticalBonus(element, item, context)
+    applyRangeSelect(element, item)
+  }
 }
 
 /**
@@ -188,6 +233,7 @@ export function onRenderEquipmentSheet(application, element, context, options) {
  */
 export function onRenderAttackSheet(application, element, context, options) {
   const item = application.document
+  applyRangeSelect(element, item)
   if (element.querySelector(".coc2-critical-bonus")) return
 
   const properties = element.querySelector("fieldset.properties")
@@ -237,4 +283,31 @@ function sortStatusOptions(multiSelect) {
 export function onRenderDamageTraitsDialog(application, element) {
   if (Object.keys(game.system.CONST.DAMAGE_QUALITIES).length > 0) return
   element.querySelector('fieldset[data-section="qualities"]')?.remove()
+}
+
+/**
+ * Fiche de rencontre : co2 affiche la portée d'une attaque en mètres, « (50 m) », dans la liste des attaques.
+ * On y substitue le nom de la classe de portée, la distance passant en infobulle (#5).
+ */
+export function onRenderEncounterSheet(application, element) {
+  const actor = application.document
+  for (const row of element.querySelectorAll("li.attack[data-item-id]")) {
+    const attack = actor.items.get(row.dataset.itemId)
+    if (!attack?.system.hasRange) continue
+    const category = getRangeCategory(attack.system.range.value)
+    const title = row.querySelector(".attack-name")
+    if (!category || !title) continue
+    const text = `(${attack.system.range.value} ${attack.system.range.unit ?? ""})`
+    const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT)
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const index = node.textContent.indexOf(text)
+      if (index < 0) continue
+      const label = Object.assign(document.createElement("span"), { className: "coc2-range", textContent: `(${game.i18n.localize(category.label)})` })
+      label.dataset.tooltip = `${attack.system.range.value} ${attack.system.range.unit ?? ""}`.trim()
+      const rest = node.splitText(index)
+      rest.textContent = rest.textContent.slice(text.length)
+      rest.before(label)
+      break
+    }
+  }
 }

@@ -241,6 +241,15 @@
     "modifier": {
       "critBonusMelee": "Bonus critique (contact)",
       "critBonusRanged": "Bonus critique (distance)"
+    },
+    "range": {
+      "none": "—",
+      "contact": "Au contact",
+      "short": "Courte",
+      "medium": "Moyenne",
+      "long": "Longue",
+      "veryLong": "Très longue",
+      "hint": "Portée relative de l'arme (LdR p. 96) : la distance indiquée est une moyenne, en mètres"
     }
   }
 }

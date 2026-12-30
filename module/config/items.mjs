@@ -42,3 +42,30 @@ export const REMOVED_FEATURE_SUBTYPE_IDS = ["people"]
  * s'en sert comme liste de valeurs valides du champ subtype des voies.
  */
 export const REMOVED_PATH_SUBTYPE_IDS = ["people"]
+
+/**
+ * Portées relatives des armes COC2 (LdR p. 94-96) : le livre ne chiffre pas la portée d'une arme, il la classe
+ * (Courte, Moyenne…) et donne pour chaque classe une distance indicative. Le champ range de co2 reste un nombre
+ * suivi d'une unité : on y stocke la borne haute de la classe en mètres (cf. le compendium), ce qui garde
+ * hasRange et l'affichage de co2 fonctionnels ; les fiches proposent la classe et l'affichent par son nom.
+ * Ordre croissant : getRangeCategory s'appuie dessus.
+ */
+export const RANGE_CATEGORIES = [
+  { id: "contact", label: "COC2BASE.range.contact", max: 0, distance: "0 m" },
+  { id: "short", label: "COC2BASE.range.short", max: 50, distance: "1-50 m" },
+  { id: "medium", label: "COC2BASE.range.medium", max: 100, distance: "51-100 m" },
+  { id: "long", label: "COC2BASE.range.long", max: 200, distance: "101-200 m" },
+  { id: "veryLong", label: "COC2BASE.range.veryLong", max: 400, distance: "201-400 m" },
+]
+
+/**
+ * Classe de portée d'une distance en mètres : la première dont la borne haute la contient, la plus longue
+ * au-delà de 400 m. Une valeur saisie à la main (30 m) se range ainsi dans sa classe (Courte).
+ * @param {number|null|undefined} value Portée en mètres
+ * @returns {object|null} Entrée de RANGE_CATEGORIES, null sans portée saisie
+ */
+export function getRangeCategory(value) {
+  if (value === null || value === undefined || value === "" || Number.isNaN(Number(value))) return null
+  const meters = Math.max(0, Number(value))
+  return RANGE_CATEGORIES.find((category) => meters <= category.max) ?? RANGE_CATEGORIES.at(-1)
+}
