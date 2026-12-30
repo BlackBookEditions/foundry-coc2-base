@@ -2,7 +2,7 @@ import COActor from "../../../../systems/co2/module/documents/actor.mjs"
 import { getStateSkillBonuses } from "../config/statuses.mjs"
 import { getSecondScaleSkillBonuses } from "../config/second-scale.mjs"
 import { getAgeBracket } from "../config/character.mjs"
-import { MINIMUM_DAMAGE, getCriticalBonusModifiers } from "../config/combat.mjs"
+import { getCriticalBonusModifiers } from "../config/combat.mjs"
 import { CREATURE_SIZES, getCreatureSize } from "../config/encounters.mjs"
 
 /**
@@ -248,20 +248,6 @@ export default class COC2Actor extends COActor {
         ignored: ignored.map((protection) => protection.name).join(", "),
       }),
     )
-  }
-
-  /**
-   * Minimum de dommages COC2 : une attaque qui touche inflige toujours au moins 1 DM, même si les malus
-   * de caractéristiques ramènent la formule à zéro ou dans le négatif. Le clamp porte sur les dommages
-   * de la formule, en amont de la réduction de dommages : la RD garde le droit de tout absorber.
-   * C'est le seul point de passage à intercepter, toutes les applications de dégâts convergeant ici, et
-   * la méthode du système sortant sans rien faire dès que le total est nul.
-   * @inheritDoc
-   */
-  async applyDamage({ damage, ...rest } = {}) {
-    // Une valeur non numérique est laissée telle quelle : c'est au système de la rejeter
-    const clamped = Number.isFinite(damage) && damage <= 0 ? MINIMUM_DAMAGE : damage
-    return super.applyDamage({ damage: clamped, ...rest })
   }
 
   /**

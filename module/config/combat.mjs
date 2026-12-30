@@ -1,13 +1,9 @@
 /*
- * Résolution des dommages COC2 : minimum infligé par une attaque qui touche, et bonus critique (BC) qui
- * remplace le doublement des dommages de COF2.
+ * Résolution des dommages COC2 : bonus critique (BC) qui remplace le doublement des dommages de COF2.
+ *
+ * Le minimum de 1 DM avant la RD (LdR p. 114) n'est plus géré ici : co2 3.0.0 l'applique lui-même dans
+ * computeEffectiveDamage (systems/co2/module/helpers/damage-rules.mjs, « Plancher avant RD »).
  */
-
-/**
- * Minimum de dommages infligés par une attaque qui touche : si les dommages tombent à zéro ou moins
- * à cause de malus de caractéristiques, 1 DM est toujours infligé (LdR, création des créatures).
- */
-export const MINIMUM_DAMAGE = 1
 
 /**
  * Repère les dés d'une formule de dommages. Une expression régulière plutôt que le parseur de Foundry :
