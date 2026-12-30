@@ -1,4 +1,5 @@
 import COEncounterSheet from "../../../../systems/co2/module/applications/sheets/encounter-sheet.mjs"
+import { filterDamageTraitRows } from "../config/system-patch.mjs"
 import { getHealthScaleContext, updateHealthScale } from "../config/health-scale.mjs"
 import { getEncounterProfile } from "../config/encounters.mjs"
 
@@ -27,6 +28,9 @@ export default class COC2EncounterSheet extends COEncounterSheet {
   /** @inheritDoc */
   async _prepareContext() {
     const context = await super._prepareContext()
+
+    // Défenses : COC2 ne connaît que la RD (cf. config/system-patch.mjs#filterDamageTraitRows)
+    filterDamageTraitRows(context)
 
     // Échelle de santé : contexte mutualisé avec la fiche de personnage (cf. config/health-scale.mjs)
     Object.assign(context, getHealthScaleContext(this.document))

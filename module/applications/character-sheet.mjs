@@ -1,4 +1,5 @@
 import COCharacterSheet from "../../../../systems/co2/module/applications/sheets/character-sheet.mjs"
+import { filterDamageTraitRows } from "../config/system-patch.mjs"
 import { getHealthScaleContext, updateHealthScale, applyWeeklyRest } from "../config/health-scale.mjs"
 import { getSecondScaleContext, updateSecondScale } from "../config/second-scale.mjs"
 import { FEATURE_SUBTYPES_COC2 } from "../config/items.mjs"
@@ -31,6 +32,9 @@ export default class COC2CharacterSheet extends COCharacterSheet {
   /** @inheritDoc */
   async _prepareContext() {
     const context = await super._prepareContext()
+
+    // Défenses : COC2 ne connaît que la RD (cf. config/system-patch.mjs#filterDamageTraitRows)
+    filterDamageTraitRows(context)
 
     // Échelle de santé et seconde échelle : contextes mutualisés avec la Vue actions (cf. config/health-scale.mjs et config/second-scale.mjs)
     Object.assign(context, getHealthScaleContext(this.document))

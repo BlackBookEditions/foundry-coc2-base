@@ -290,6 +290,15 @@ export function onRenderAttackSheet(application, element, context, options) {
  * Le multi-select de Foundry déplace ses <option> dans sa liste déroulante interne : on les y retouche.
  */
 export function onRenderItemSheet(application, element, context, options) {
+  // Sous-types de modificateur résistance / immunité / vulnérabilité, sans objet en COC2 (sauf déjà choisis)
+  const hiddenSubtypes = Object.values(CONFIG.COC2BASE.hiddenDamageTraitModes ?? {})
+  for (const select of element.querySelectorAll('select[name$=".subtype"]')) {
+    if (!select.closest(".modifier")) continue
+    for (const option of [...select.options]) {
+      if (hiddenSubtypes.includes(option.value) && !option.selected) option.remove()
+    }
+  }
+
   const removedIds = CONFIG.COC2BASE.removedStatusIds ?? REMOVED_STATUS_IDS
   for (const multiSelect of element.querySelectorAll('multi-select[name$=".additionalEffect.statuses"]')) {
     const selected = multiSelect.value ?? []

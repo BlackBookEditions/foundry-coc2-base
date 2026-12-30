@@ -57,6 +57,10 @@ CONFIG.COC2BASE = {
   // Types et qualités de dommages de COF2 masqués (sacré, nécrotique, magique, argent…). Lus au hook init de
   // coc2-base : un module d'univers qui veut en garder doit modifier la liste au chargement de son script.
   hiddenDamageTraits: config.HIDDEN_DAMAGE_TRAITS,
+  // Résistances, immunités et vulnérabilités : masquées du bloc des défenses et de l'éditeur de modificateurs,
+  // le livre COC2 ne connaissant que la RD. Lues au rendu des fiches, donc modifiables à tout moment
+  // (ex. delete CONFIG.COC2BASE.hiddenDamageTraitModes.immunities pour rétablir les immunités).
+  hiddenDamageTraitModes: config.HIDDEN_DAMAGE_TRAIT_MODES,
   /**
    * Seconde échelle (« Échelle ») : compteur avec libellé de palier affiché sur la fiche, SANS statut de
    * token (rien dans CONFIG.statusEffects). Masquée par défaut : son affichage est commandé par le réglage

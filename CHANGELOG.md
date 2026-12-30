@@ -1,26 +1,28 @@
 # 1.0.0
 - Nécessite la version 3.0.0 du système co2
-- Fiches de personnage et de rencontre : la barre latérale affiche le bloc des défenses de co2 3.0.0 (RD globale et par type, résistances, immunités, vulnérabilités), modifiable depuis la fiche
+- Fiches de personnage et de rencontre : la barre latérale affiche le bloc des défenses de co2 3.0.0, réduit à la RD globale et par type, modifiable depuis la fiche ; le Déplacement prend place à droite de la CG
 - Fiches d'acteur : les onglets non sélectionnés sont lisibles en thème sombre (#17)
 - Échelle de santé : tous les échelons s'affichent au-delà de 20 (personnage, rencontre, groupe) ; ils se partagent la largeur du ruban, qui ne défile plus que si la fenêtre est trop étroite (#15)
 - Portée des armes : les fiches d'équipement et d'attaque proposent les portées relatives du livre (Au contact, Courte, Moyenne, Longue, Très longue, LdR p. 96) au lieu d'une valeur et d'une unité ; la liste des attaques de la rencontre affiche la portée par son nom (#5)
 - Fiche d'arme : les champs « Qualités » et « Spécial », sans aucun choix en COC2, ne sont plus affichés
 - Fiches d'équipement et de contenant : le poids et la rareté, absents des règles COC2, ne sont plus affichés ; le cadre « Poids et Valeur » devient « Valeur »
-- Formules : la TAI de l'acteur (1 Minuscule à 7 Gigantesque) est disponible sous `@tai`, et les DM de sa TAI (1d6 pour Moyen) sous `@taidm` : le Piétinement s'écrit `@taidm + @for` (#19)
-- Effets supplémentaires des capacités : la liste « Inflige le(s) statut(s) » propose les états COC2 Asphyxié, Fatigué et Épuisé, et ne propose plus les états COF2 absents du livre (Affaibli, Étourdi, Invalide, Paralysé) (#18)
 - Modificateurs de combat : nouvelles cibles « Bonus critique (contact) » et « Bonus critique (distance) », ajoutées au BC de l'arme sur une réussite critique et dans `@bc` ; Fin bretteur, Disciple (+AGI au contact) et Sniper (+PER à distance) ajoutent désormais leur caractéristique au BC, comme le prévoit le livre (#14)
 - Critique automatique : une attaque au contact contre une cible inconsciente est une réussite critique automatique, comme contre une cible immobilisée (LdR p. 64)
-- Dommages : le minimum de 1 DM avant la RD est désormais appliqué par le système co2 3.0.0, la surcharge du module est retirée
-- Cartes de chat : sur une réussite critique, les dommages affichés pour chaque cible tiennent compte de la RD par type, des résistances, immunités et vulnérabilités, avec leurs badges
 - Armes à aire d'effet : les explosifs, le lance-grenade, le lance-roquette et le canon d'artillerie n'infligent plus de bonus critique (LdR p. 89 et 94) ; un BC saisi à 0 sur une arme n'est plus augmenté par les capacités
+- Cartes de chat : sur une réussite critique, les dommages affichés pour chaque cible tiennent compte de sa RD par type, avec ses badges
+- Dommages : le minimum de 1 DM avant la RD (LdR p. 114) est désormais appliqué par le système co2 3.0.0, qui remplace la surcharge du module ; la règle ne change pas
 - Dommages : les types surnaturels (sacré, nécrotique) et les qualités de COF2 (magique, sort, argent, fer froid, béni, impie) ne sont plus proposés, le livre COC2 ne connaissant que la RD ; un module d'univers peut les rétablir par `CONFIG.COC2BASE.hiddenDamageTraits`
+- Défenses : les résistances (÷2), immunités (×0) et vulnérabilités (×2) de co2, absentes du livre COC2 qui ne connaît que la RD, ne sont plus proposées, ni sur les fiches ni dans l'éditeur de modificateurs ; une valeur déjà saisie reste affichée ; un module d'univers peut les rétablir par `CONFIG.COC2BASE.hiddenDamageTraitModes`
+- Formules : la TAI de l'acteur (1 Minuscule à 7 Gigantesque) est disponible sous `@tai`, et les DM de sa TAI (1d6 pour Moyen) sous `@taidm` : le Piétinement s'écrit `@taidm + @for` (#19)
+- Effets supplémentaires des capacités : la liste « Inflige le(s) statut(s) » propose les états COC2 Asphyxié, Fatigué et Épuisé, et ne propose plus les états COF2 absents du livre (Affaibli, Étourdi, Invalide, Paralysé) (#18)
 - Compendium, voies de combat : le bonus d'ATC d'Amateur (armes de contact, mains nues) devient une action à activer, « Arme de contact équipée » ou « Combat à mains nues », pour ne plus s'appliquer avec la mauvaise arme ; les trois Amateur (contact, distance, mains nues) ajoutent leur bonus aux tests de VOL contre l'état de choc (#6, #7, #11)
+- Compendium, voies de combat : Entraîné (armes de contact, armes à distance) donne une action à activer « Arme de prédilection », +2 à l'ATC ou à l'ATD
 - Compendium, voies de combat : Fin bretteur, Sniper et Disciple donnent une réussite critique sur 18 à 20 ; leurs bonus (critique, DM, BC) passent dans une action à activer selon l'arme utilisée (#12, #13)
 - Compendium, voie de l'athlétisme : Sportif amateur ajoute +1 par rang aux tests d'athlétisme en FOR, AGI et CON ; Sportif confirmé, Déterminé et Athlète donnent +2 aux tests de leur discipline sportive (#9, #10)
 - Compendium, voie des arts et des artisanats : les quatre talents donnent aussi leur +5 aux tests de pratique, en CHA ou en AGI selon la discipline
 - Compendium, voie de la survie : Explorateur, Baroudeur et Guide donnent +5 aux tests de survie (PER) dans leur milieu hostile
-- Compendium, Cambrioleur : +5 en INT pour identifier serrures et coffres et analyser les systèmes de sécurité
-- Compendium, Entraîné (armes de contact, armes à distance) : action à activer « Arme de prédilection », +2 à l'ATC ou à l'ATD
+- Compendium, voie du crime : Cambrioleur donne +5 en INT pour identifier serrures et coffres et analyser les systèmes de sécurité
+- Compendium : les capacités et objets déjà présents sur les personnages et rencontres d'un monde gardent l'ancienne configuration ; il faut les reprendre depuis le compendium pour bénéficier des corrections
 
 # 0.9.4
 - Rencontre : l'état « Mort » posé quand toute l'échelle de santé est cochée est retiré dès qu'un échelon est décoché ; l'échelle ne reste plus affichée entièrement cochée (#3, #4)

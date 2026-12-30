@@ -114,6 +114,30 @@ export const HIDDEN_DAMAGE_TRAITS = {
 }
 
 /**
+ * Défenses de co2 absentes du livre COC2, qui ne connaît que la RD : résistances (÷2), immunités (×0) et
+ * vulnérabilités (×2). Clés : mode de la rangée dans le bloc des défenses de la barre latérale, valeur : sous-type
+ * de modificateur correspondant dans l'éditeur des actions. Lu au rendu des fiches, via
+ * CONFIG.COC2BASE.hiddenDamageTraitModes : un module d'univers (cth-base) peut en retirer à tout moment.
+ */
+export const HIDDEN_DAMAGE_TRAIT_MODES = {
+  resistances: "damageResistance",
+  immunities: "damageImmunity",
+  vulnerabilities: "damageVulnerability",
+}
+
+/**
+ * Retire du bloc des défenses (partial shared/damage-traits.hbs de co2) les rangées masquées. Une rangée qui
+ * porte déjà une valeur (acteur importé de COF2, effet) reste affichée, pour qu'elle ne joue pas en silence.
+ * @param {object} context Contexte de la fiche d'acteur, après celui de co2
+ */
+export function filterDamageTraitRows(context) {
+  const summary = context.damageTraitsSummary
+  if (!summary?.rows) return
+  const hidden = Object.keys(CONFIG.COC2BASE.hiddenDamageTraitModes ?? {})
+  summary.rows = summary.rows.filter((row) => !hidden.includes(row.mode) || row.hasPills)
+}
+
+/**
  * Retire des registres de dommages du système les types et qualités masqués (DAMAGE_TYPES, DAMAGE_QUALITIES
  * et les exceptions DAMAGE_BYPASSES) : les fiches d'item, la fenêtre des défenses et l'éditeur de
  * modificateurs construisent leurs listes à partir de ces registres.
