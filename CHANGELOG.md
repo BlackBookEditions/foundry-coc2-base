@@ -9,6 +9,7 @@
 - Dommages : le minimum de 1 DM avant la RD est désormais appliqué par le système co2 3.0.0, la surcharge du module est retirée
 - Cartes de chat : sur une réussite critique, les dommages affichés pour chaque cible tiennent compte de la RD par type, des résistances, immunités et vulnérabilités, avec leurs badges
 - Armes à aire d'effet : les explosifs, le lance-grenade, le lance-roquette et le canon d'artillerie n'infligent plus de bonus critique (LdR p. 89 et 94) ; un BC saisi à 0 sur une arme n'est plus augmenté par les capacités
+- Dommages : les types surnaturels (sacré, nécrotique) et les qualités de COF2 (magique, sort, argent, fer froid, béni, impie) ne sont plus proposés, le livre COC2 ne connaissant que la RD ; un module d'univers peut les rétablir par `CONFIG.COC2BASE.hiddenDamageTraits`
 
 # 0.9.4
 - Rencontre : l'état « Mort » posé quand toute l'échelle de santé est cochée est retiré dès qu'un échelon est décoché ; l'échelle ne reste plus affichée entièrement cochée (#3, #4)

@@ -103,6 +103,36 @@ export function hideMagicUI() {
 }
 
 /**
+ * Types et qualités de dommages de COF2 sans objet en COC2, dont le livre ne connaît que la RD : les qualités
+ * (magique, sort, argent, fer froid, béni, impie) et les types surnaturels (sacré, nécrotique).
+ * Surchargeable par CONFIG.COC2BASE.hiddenDamageTraits, lu au hook init de coc2-base : un module d'univers
+ * (cth-base, pour le Mythe) qui veut en garder doit modifier la liste au chargement de son script.
+ */
+export const HIDDEN_DAMAGE_TRAITS = {
+  types: ["sacred", "necrotic"],
+  qualities: ["magic", "spell", "silver", "coldIron", "blessed", "unholy"],
+}
+
+/**
+ * Retire des registres de dommages du système les types et qualités masqués (DAMAGE_TYPES, DAMAGE_QUALITIES
+ * et les exceptions DAMAGE_BYPASSES) : les fiches d'item, la fenêtre des défenses et l'éditeur de
+ * modificateurs construisent leurs listes à partir de ces registres.
+ * Les retirer ne rend aucune donnée invalide : les champs damageType et qualities ne valident pas leurs
+ * valeurs sur ces registres, et le calcul des dommages continue de reconnaître un type ou une qualité déjà
+ * saisis. Seul leur libellé, absent du registre, s'affiche alors sous forme d'identifiant.
+ * @param {{types?: string[], qualities?: string[]}} hidden Identifiants à masquer
+ */
+export function hideDamageTraits(hidden = HIDDEN_DAMAGE_TRAITS) {
+  const { DAMAGE_TYPES, DAMAGE_QUALITIES, DAMAGE_BYPASSES } = game.system.CONST
+  for (const id of [...(hidden.types ?? []), ...(hidden.qualities ?? [])]) {
+    delete DAMAGE_TYPES[id]
+    delete DAMAGE_QUALITIES[id]
+    // Exceptions « sauf … » de la fenêtre des défenses : registre distinct, aux mêmes identifiants
+    delete DAMAGE_BYPASSES[id]
+  }
+}
+
+/**
  * Applique à l'espace du système les constantes et les listes propres à COC2.
  * À appeler depuis le hook init du module, qui s'exécute après celui du système.
  */
@@ -137,6 +167,9 @@ export function patchSystemConstants() {
 
   // Attaque magique et points de magie : notions de COF2 absentes du livre de règles COC2
   hideMagicUI()
+
+  // Types et qualités de dommages surnaturels de COF2 : le livre de règles COC2 ne connaît que la RD
+  hideDamageTraits(CONFIG.COC2BASE.hiddenDamageTraits)
 
   // Entraînements martiaux contemporains (même pattern que cof2-base)
   if (game.system.CONST.martialTrainingsWeapons.length === 0) {

@@ -54,6 +54,9 @@ CONFIG.COC2BASE = {
   // Devise du monde COC2 : le dollar remplace or/argent/cuivre de COF2. Lue au hook init de coc2-base ;
   // un module d'univers qui la modifie doit être chargé avant (ou poser game.system.CONST.CURRENCY à son init).
   currencies: config.COC2_CURRENCIES,
+  // Types et qualités de dommages de COF2 masqués (sacré, nécrotique, magique, argent…). Lus au hook init de
+  // coc2-base : un module d'univers qui veut en garder doit modifier la liste au chargement de son script.
+  hiddenDamageTraits: config.HIDDEN_DAMAGE_TRAITS,
   /**
    * Seconde échelle (« Échelle ») : compteur avec libellé de palier affiché sur la fiche, SANS statut de
    * token (rien dans CONFIG.statusEffects). Masquée par défaut : son affichage est commandé par le réglage
@@ -130,6 +133,7 @@ Hooks.on("renderCoProfileSheet", hooks.onRenderProfileSheet)
 Hooks.on("renderCoEquipmentSheet", hooks.onRenderEquipmentSheet)
 Hooks.on("renderCoAttackSheet", hooks.onRenderAttackSheet)
 Hooks.on("renderCOBaseItemSheet", hooks.onRenderItemSheet)
+Hooks.on("renderCoDamageTraitsDialog", hooks.onRenderDamageTraitsDialog)
 Hooks.on("co.postRollAttack", hooks.onPostRollAttack)
 Hooks.on("renderCOMiniCharacterSheet", hooks.onRenderMiniCharacterSheet)
 Hooks.on("renderJournalEntrySheet", hooks.onRenderJournalEntrySheet)

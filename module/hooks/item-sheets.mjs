@@ -228,3 +228,13 @@ function sortStatusOptions(multiSelect) {
   options.sort((a, b) => rank(a) - rank(b) || a.textContent.localeCompare(b.textContent, game.i18n.lang))
   parent.append(...options)
 }
+
+/**
+ * Fenêtre des défenses (résistances, immunités, vulnérabilités) : co2 y ajoute toujours une section « Qualités
+ * d'attaque ». Quand toutes les qualités sont masquées (config/system-patch.mjs#hideDamageTraits), elle ne
+ * contient plus que des exceptions sans objet : on la retire. Rien n'y étant saisi, l'enregistrement n'en souffre pas.
+ */
+export function onRenderDamageTraitsDialog(application, element) {
+  if (Object.keys(game.system.CONST.DAMAGE_QUALITIES).length > 0) return
+  element.querySelector('fieldset[data-section="qualities"]')?.remove()
+}
