@@ -34,6 +34,14 @@ system:
           apply: self
           additionalInfos: Résister à la fatigue, faim, soif, maladies, poisons
           choiceGroup: 0
+        - type: capacity
+          source: Compendium.coc2-base.coc2-objets-sans-description.Item.6HzBpmKg2CG8Qtb2
+          subtype: skill
+          target: per
+          value: '+5'
+          apply: self
+          additionalInfos: 'Survie : milieu hostile nº2 (au choix)'
+          choiceGroup: 0
       resolvers: []
 effects: []
 sort: 300000

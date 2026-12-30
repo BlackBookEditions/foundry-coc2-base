@@ -34,6 +34,14 @@ system:
           apply: self
           additionalInfos: Forcer un système de verrouillage
           choiceGroup: 0
+        - type: capacity
+          source: Compendium.coc2-base.coc2-objets-sans-description.Item.wk83BfanGoYhDHno
+          subtype: skill
+          target: int
+          value: '+5'
+          apply: self
+          additionalInfos: 'Identifier serrures et coffres, analyser les systèmes de sécurité'
+          choiceGroup: 0
       resolvers: []
 effects: []
 sort: 300000

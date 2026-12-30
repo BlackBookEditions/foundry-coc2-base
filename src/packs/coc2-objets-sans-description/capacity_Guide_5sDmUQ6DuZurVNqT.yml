@@ -8,6 +8,33 @@ system:
   rank: 4
   learned: false
   path: Compendium.coc2-base.coc2-objets-sans-description.Item.yF4dBH9iO37a51CS
+  actions:
+    - source: Compendium.coc2-base.coc2-objets-sans-description.Item.5sDmUQ6DuZurVNqT
+      indice: 0
+      label: 'Guide'
+      chatFlavor: ''
+      img: icons/svg/upgrade.svg
+      type: buff
+      actionType: none
+      properties:
+        activable: false
+        temporary: false
+        noChargesUsed: false
+        visible: false
+        enabled: false
+        noManaCost: false
+      conditions:
+        - predicate: isLearned
+      modifiers:
+        - type: capacity
+          source: Compendium.coc2-base.coc2-objets-sans-description.Item.5sDmUQ6DuZurVNqT
+          subtype: skill
+          target: per
+          value: '+5'
+          apply: self
+          additionalInfos: 'Survie : milieu hostile nº3 (au choix)'
+          choiceGroup: 0
+      resolvers: []
 effects: []
 sort: 400000
 ownership:

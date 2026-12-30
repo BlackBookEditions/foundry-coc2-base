@@ -35,6 +35,32 @@ system:
           additionalInfos: Arme à distance
           choiceGroup: 0
       resolvers: []
+    - source: Compendium.coc2-base.coc2-objets-sans-description.Item.GQI1iPkJoTMn3Kiv
+      indice: 1
+      label: 'Amateur'
+      chatFlavor: ''
+      img: icons/svg/upgrade.svg
+      type: buff
+      actionType: none
+      properties:
+        activable: false
+        temporary: false
+        noChargesUsed: false
+        visible: false
+        enabled: false
+        noManaCost: false
+      conditions:
+        - predicate: isLearned
+      modifiers:
+        - type: capacity
+          source: Compendium.coc2-base.coc2-objets-sans-description.Item.GQI1iPkJoTMn3Kiv
+          subtype: skill
+          target: vol
+          value: '@rang'
+          apply: self
+          additionalInfos: 'État de choc : violence d''un affrontement à l''arme à distance'
+          choiceGroup: 0
+      resolvers: []
 effects: []
 sort: 100000
 ownership:

@@ -10,6 +10,12 @@
 - Cartes de chat : sur une réussite critique, les dommages affichés pour chaque cible tiennent compte de la RD par type, des résistances, immunités et vulnérabilités, avec leurs badges
 - Armes à aire d'effet : les explosifs, le lance-grenade, le lance-roquette et le canon d'artillerie n'infligent plus de bonus critique (LdR p. 89 et 94) ; un BC saisi à 0 sur une arme n'est plus augmenté par les capacités
 - Dommages : les types surnaturels (sacré, nécrotique) et les qualités de COF2 (magique, sort, argent, fer froid, béni, impie) ne sont plus proposés, le livre COC2 ne connaissant que la RD ; un module d'univers peut les rétablir par `CONFIG.COC2BASE.hiddenDamageTraits`
+- Compendium, voies de combat : le bonus d'ATC d'Amateur (armes de contact, mains nues) devient une action à activer, « Arme de contact équipée » ou « Combat à mains nues », pour ne plus s'appliquer avec la mauvaise arme ; les trois Amateur (contact, distance, mains nues) ajoutent leur bonus aux tests de VOL contre l'état de choc (#6, #7, #11)
+- Compendium, voies de combat : Fin bretteur, Sniper et Disciple donnent une réussite critique sur 18 à 20 ; leurs bonus (critique, DM, BC) passent dans une action à activer selon l'arme utilisée (#12, #13)
+- Compendium, voie de l'athlétisme : Sportif amateur ajoute +1 par rang aux tests d'athlétisme en FOR, AGI et CON ; Sportif confirmé, Déterminé et Athlète donnent +2 aux tests de leur discipline sportive (#9, #10)
+- Compendium, voie des arts et des artisanats : les quatre talents donnent aussi leur +5 aux tests de pratique, en CHA ou en AGI selon la discipline
+- Compendium, voie de la survie : Explorateur, Baroudeur et Guide donnent +5 aux tests de survie (PER) dans leur milieu hostile
+- Compendium, Cambrioleur : +5 en INT pour identifier serrures et coffres et analyser les systèmes de sécurité
 
 # 0.9.4
 - Rencontre : l'état « Mort » posé quand toute l'échelle de santé est cochée est retiré dès qu'un échelon est décoché ; l'échelle ne reste plus affichée entièrement cochée (#3, #4)

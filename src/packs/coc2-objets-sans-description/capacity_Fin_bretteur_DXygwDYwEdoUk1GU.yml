@@ -11,14 +11,14 @@ system:
   actions:
     - source: Compendium.coc2-base.coc2-objets-sans-description.Item.DXygwDYwEdoUk1GU
       indice: 0
-      label: Fin bretteur
+      label: 'Arme de contact équipée'
       chatFlavor: ''
       img: icons/svg/upgrade.svg
       type: buff
       actionType: none
       properties:
-        activable: false
-        temporary: false
+        activable: true
+        temporary: true
         noChargesUsed: false
         visible: false
         enabled: false
@@ -41,6 +41,14 @@ system:
           value: '@agi'
           apply: self
           additionalInfos: Arme de contact
+          choiceGroup: 0
+        - type: capacity
+          source: Compendium.coc2-base.coc2-objets-sans-description.Item.DXygwDYwEdoUk1GU
+          subtype: combat
+          target: crit
+          value: '2'
+          apply: self
+          additionalInfos: 'Réussite critique sur 18 à 20'
           choiceGroup: 0
       resolvers: []
 effects: []

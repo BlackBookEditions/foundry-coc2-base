@@ -34,6 +34,30 @@ system:
           apply: self
           additionalInfos: ''
           choiceGroup: 0
+        - type: capacity
+          source: Compendium.coc2-base.coc2-objets-sans-description.Item.EBgeGZwvrKtIB4VX
+          subtype: skill
+          target: for
+          value: '@rang'
+          apply: self
+          additionalInfos: 'Athlétisme (hors combat)'
+          choiceGroup: 0
+        - type: capacity
+          source: Compendium.coc2-base.coc2-objets-sans-description.Item.EBgeGZwvrKtIB4VX
+          subtype: skill
+          target: agi
+          value: '@rang'
+          apply: self
+          additionalInfos: 'Athlétisme (hors combat)'
+          choiceGroup: 0
+        - type: capacity
+          source: Compendium.coc2-base.coc2-objets-sans-description.Item.EBgeGZwvrKtIB4VX
+          subtype: skill
+          target: con
+          value: '@rang'
+          apply: self
+          additionalInfos: 'Athlétisme (hors combat)'
+          choiceGroup: 0
       resolvers: []
 effects: []
 sort: 100000

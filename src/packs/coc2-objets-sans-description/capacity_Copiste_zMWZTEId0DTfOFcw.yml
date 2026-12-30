@@ -34,6 +34,22 @@ system:
           apply: self
           additionalInfos: 'Art/artisanat : talent nº2 (au choix)'
           choiceGroup: 0
+        - type: capacity
+          source: Compendium.coc2-base.coc2-objets-sans-description.Item.zMWZTEId0DTfOFcw
+          subtype: skill
+          target: cha
+          value: '+5'
+          apply: self
+          additionalInfos: 'Art/artisanat : talent nº2 (pratique)'
+          choiceGroup: 0
+        - type: capacity
+          source: Compendium.coc2-base.coc2-objets-sans-description.Item.zMWZTEId0DTfOFcw
+          subtype: skill
+          target: agi
+          value: '+5'
+          apply: self
+          additionalInfos: 'Art/artisanat : talent nº2 (pratique)'
+          choiceGroup: 0
       resolvers: []
 effects: []
 sort: 200000

@@ -8,6 +8,49 @@ system:
   rank: 2
   learned: false
   path: Compendium.coc2-base.coc2-objets-sans-description.Item.dcDfPSmYdHiYykQ6
+  actions:
+    - source: Compendium.coc2-base.coc2-objets-sans-description.Item.F3Gf03Dr0TWTiJXa
+      indice: 0
+      label: 'Sportif confirmé'
+      chatFlavor: ''
+      img: icons/svg/upgrade.svg
+      type: buff
+      actionType: none
+      properties:
+        activable: false
+        temporary: false
+        noChargesUsed: false
+        visible: false
+        enabled: false
+        noManaCost: false
+      conditions:
+        - predicate: isLearned
+      modifiers:
+        - type: capacity
+          source: Compendium.coc2-base.coc2-objets-sans-description.Item.F3Gf03Dr0TWTiJXa
+          subtype: skill
+          target: for
+          value: '+2'
+          apply: self
+          additionalInfos: 'Discipline sportive nº1 (au choix)'
+          choiceGroup: 0
+        - type: capacity
+          source: Compendium.coc2-base.coc2-objets-sans-description.Item.F3Gf03Dr0TWTiJXa
+          subtype: skill
+          target: agi
+          value: '+2'
+          apply: self
+          additionalInfos: 'Discipline sportive nº1 (au choix)'
+          choiceGroup: 0
+        - type: capacity
+          source: Compendium.coc2-base.coc2-objets-sans-description.Item.F3Gf03Dr0TWTiJXa
+          subtype: skill
+          target: con
+          value: '+2'
+          apply: self
+          additionalInfos: 'Discipline sportive nº1 (au choix)'
+          choiceGroup: 0
+      resolvers: []
 effects: []
 sort: 200000
 ownership:
