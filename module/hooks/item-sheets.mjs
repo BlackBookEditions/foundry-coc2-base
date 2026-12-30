@@ -206,6 +206,23 @@ function applyRangeSelect(element, item) {
 }
 
 /**
+ * Champs à liste de choix vides en COC2 : « Qualités » (qualités de dommages, toutes masquées par
+ * config/system-patch.mjs#hideDamageTraits) et « Spécial » (mots-clés d'équipement, que co2 ne définit pas).
+ * Le groupe est retiré tant qu'il n'y a rien à choisir ; il reste affiché si l'objet porte déjà une valeur
+ * (objet importé de COF2) ou si un module d'univers rétablit des choix (cth-base).
+ */
+function removeEmptyChoiceFields(element, item) {
+  const fields = [
+    { name: "system.damageQualities", choices: game.system.CONST.DAMAGE_QUALITIES, values: item.system.damageQualities },
+    { name: "system.tags", choices: game.system.CONST.EQUIPMENT_TAGS, values: item.system.tags },
+  ]
+  for (const { name, choices, values } of fields) {
+    if (Object.keys(choices ?? {}).length > 0 || (values?.size ?? values?.length ?? 0) > 0) continue
+    element.querySelector(`[name="${name}"]`)?.closest(".form-group")?.remove()
+  }
+}
+
+/**
  * Fiche d'équipement : les trois retouches COC2, dans leur ordre historique. Chacune est isolée dans sa
  * propre fonction pour qu'une sortie anticipée (champ absent, injection déjà faite) n'empêche pas les
  * suivantes de s'appliquer — c'était le comportement des trois hooks distincts d'origine.
@@ -222,6 +239,7 @@ export function onRenderEquipmentSheet(application, element, context, options) {
   }
 
   if (item.system.subtype === "weapon") {
+    removeEmptyChoiceFields(element, item)
     applyWeaponCriticalBonus(element, item, context)
     applyRangeSelect(element, item)
   }
