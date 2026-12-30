@@ -31,10 +31,10 @@ pages:
           <div class="encart">
             <h3>Sommaire du guide</h3>
             <ul>
-              <li class="sans-puce"><strong>Les Acteurs</strong> — Échelle de santé, tranches d'âge et création, progression sans niveaux, BDM/CG, Échelle d'évolution, fiches Rencontre et Groupe de joueurs.</li>
-              <li class="sans-puce"><strong>Les Objets</strong> — Traits distinctifs, Réduction de Dégâts et encombrement des protections, Bonus Critique, devise dollar, entraînements martiaux contemporains.</li>
-              <li class="sans-puce"><strong>Actions et Effets</strong> — Application du Bonus Critique, minimum de dégâts garanti, absence des éléments de magie.</li>
-              <li class="sans-puce"><strong>Les Jets et les Messages</strong> — Formules d'Initiative, de Défense et d'attaque propres à COC2, états préjudiciables spécifiques.</li>
+              <li class="sans-puce"><strong>Les Acteurs</strong> — Échelle de santé, Réduction des dommages, tranches d'âge et création, progression sans niveaux, BDM/CG, Échelle d'évolution, fiches Rencontre (TAI dans les formules) et Groupe de joueurs.</li>
+              <li class="sans-puce"><strong>Les Objets</strong> — Traits distinctifs, Réduction de Dégâts et encombrement des protections, Bonus Critique, portée des armes, champs retirés, devise dollar, entraînements martiaux contemporains.</li>
+              <li class="sans-puce"><strong>Actions et Effets</strong> — Application du Bonus Critique, minimum de dégâts garanti, bonus liés à l'arme utilisée, bonus de test au choix, états infligés, absence des éléments de magie.</li>
+              <li class="sans-puce"><strong>Les Jets et les Messages</strong> — Formules d'Initiative, de Défense et d'attaque propres à COC2, réussites critiques, états préjudiciables spécifiques.</li>
               <li class="sans-puce"><strong>Autres fonctionnalités</strong> — Notes de version intégrées, thème visuel, mini-fiche adaptée.</li>
             </ul>
           </div>
@@ -42,7 +42,7 @@ pages:
           <h3>Compendium fourni</h3>
           <p class="alinea">
             Le module fournit un unique compendium d'objets, <strong>COC2 Objets</strong> : voies, capacités et équipements adaptés à COC2, <strong>sans texte descriptif</strong> — seules
-            certaines mécaniques (modificateurs, actions, résolveurs) sont incluses. Le contenu narratif reste la propriété du livre de règles imprimé. Pour les capacités, seules quelques unes sont entièrement configurées.
+            certaines mécaniques (modificateurs, actions, résolveurs) sont incluses. Le contenu narratif reste la propriété du livre de règles imprimé. Les capacités portent leurs bonus chiffrés quand le système sait les appliquer ; les autres (dés bonus ciblés, transferts de points, effets narratifs) restent à gérer à la table.
           </p>
 
           <h3>Réglages de monde</h3>
@@ -168,6 +168,24 @@ pages:
             de jet lui propose une case « Affaibli -3 » à cocher ; s'il négocie à la place (test de Charisme), la case n'apparaît pas.
           </div>
 
+          <p class="alinea">
+            L'échelle peut dépasser 20 échelons : sur une rencontre, par les champs base / bonus de la section « Échelle de santé » de la barre latérale (mode Édition) ; sur un
+            personnage, par un modificateur de capacité ou d'effet (sous-type « Attribut », cible « Échelle de santé »). Tous les échelons s'affichent : ils se partagent la largeur du
+            ruban, qui ne défile que si la fenêtre est trop étroite.
+          </p>
+
+          <h3>Réduction des dommages (RD)</h3>
+          <p class="alinea">
+            La barre latérale des fiches Personnage et Rencontre affiche la <strong>RD globale</strong> : pour un personnage, celle des protections retenues (voir « Les Objets »)
+            plus un bonus saisi sur la fiche. En mode Édition, une roue dentée ouvre la fenêtre de la RD par type de dommages (tranchants, perforants, feu, poison…) : une RD contre le
+            feu ne réduit que les dommages de feu. Les cartes de dommages appliquent la RD de chaque cible et affichent un badge pour celle qui a joué.
+          </p>
+          <div class="indications-mj">
+            Le livre de règles COC2 ne connaît que la RD : les résistances (÷2), immunités (×0) et vulnérabilités (×2) du système co2 ne sont pas proposées, ni les types de dommages
+            sacré et nécrotique, ni les qualités d'attaque (magique, argent, fer froid…). Une défense déjà saisie sur un acteur importé reste affichée et appliquée. Un module d'univers
+            peut les rétablir (voir <code>CONFIG.COC2BASE</code>).
+          </div>
+
           <h3>Tranches d'âge et création de personnage</h3>
           <p class="alinea">
             À la création, chaque personnage choisit une tranche d'âge dans l'en-tête de la fiche. Elle fixe le budget de points de capacité de départ ainsi que deux limites purement
@@ -286,7 +304,11 @@ pages:
             Seul un Premier rôle peut faire une réussite critique. L'échelle de santé recommandée est indiquée à la sélection de l'archétype ; avec le réglage « Échelles de santé Pulp »,
             elle passe à 4/12/24 échelons pour Figurant/Second rôle/Premier rôle — pour des combats de nervis rapides et un boss plus endurant.
           </p>
-          <p class="alinea">Laissé vide, l'archétype cède la place à la table des créatures, pilotée par la taille (TAI) :</p>
+          <p class="alinea">
+            Laissé vide, l'archétype cède la place à la table des créatures, pilotée par la taille (TAI). La TAI est disponible dans les formules : <code>@tai</code> donne sa valeur, de 1
+            (Minuscule) à 7 (Gigantesque), et <code>@taidm</code> les DM au contact qui lui correspondent (1d6 pour Moyen). Le Piétinement d'une créature s'écrit par exemple
+            <code>@taidm + @for</code>.
+          </p>
           <table class="tableau">
             <tbody>
               <tr class="tableau-titre">
@@ -419,6 +441,23 @@ pages:
             de l'arme (1d8 → 8, 2d6 → 12), à l'exclusion des bonus fixes (Force, BDM, bonus d'arme).
           </p>
           <p class="alinea">Cette valeur reste par ailleurs disponible dans toute formule via la variable <code>@bc</code>, y compris hors critique (par exemple pour une capacité qui l'inflige automatiquement).</p>
+          <p class="alinea">
+            Une capacité peut augmenter le BC par un modificateur de combat, cible « Bonus critique (contact) » ou « Bonus critique (distance) » : Fin bretteur et Disciple ajoutent
+            ainsi l'AGI au BC de leurs attaques au contact, Sniper la PER à distance. Un BC saisi à <strong>0</strong> désigne une arme sans bonus critique : les explosifs, le
+            lance-grenade, le lance-roquette et le canon d'artillerie (livre de règles p. 89 et 94). Les capacités ne l'augmentent pas.
+          </p>
+
+          <h3>Portée des armes</h3>
+          <p class="alinea">
+            La portée d'une arme ou d'une attaque à distance se choisit dans une liste : Au contact, Courte (1-50 m), Moyenne (51-100 m), Longue (101-200 m) ou Très longue (201-400 m),
+            d'après le tableau « Portée et distances » du livre de règles (p. 96). La liste des attaques d'une rencontre affiche la portée par son nom, la distance en infobulle.
+          </p>
+
+          <h3>Champs retirés des fiches d'équipement</h3>
+          <p class="alinea">
+            Le poids et la rareté, absents des règles COC2, ne sont plus affichés : le cadre « Poids et Valeur » devient « Valeur » et ne garde que le prix. Les champs « Qualités »
+            et « Spécial » d'une arme disparaissent aussi, faute de choix possible en COC2. Une valeur déjà saisie sur un objet reste conservée.
+          </p>
 
           <h3>Devise</h3>
           <p class="alinea">
@@ -485,7 +524,26 @@ pages:
           <h3>Minimum de dégâts</h3>
           <p class="alinea">
             Une attaque qui touche inflige toujours <strong>au moins 1 point de dégât</strong>, même si la formule tombe à zéro ou en négatif après application des malus de
-            caractéristiques — avant application de la Réduction de Dégâts de la cible.
+            caractéristiques — avant application de la Réduction de Dégâts de la cible. Cette règle est appliquée par le système co2.
+          </p>
+
+          <h3>Bonus qui dépendent de l'arme utilisée</h3>
+          <p class="alinea">
+            Le système ne sait pas réserver un bonus à l'arme que tient le personnage. Dans le compendium, les capacités concernées portent donc une <strong>action à activer</strong>
+            sur la fiche : « Arme de contact équipée » (Amateur, Fin bretteur), « Arme à distance équipée » (Sniper), « Combat à mains nues » (Amateur, Disciple) et « Arme de
+            prédilection » (Entraîné). Le joueur l'active quand il se bat de cette façon, et la désactive en changeant d'arme : le bonus ne s'ajoute plus avec une autre arme.
+          </p>
+
+          <h3>Bonus de test au choix</h3>
+          <p class="alinea">
+            Les bonus réservés à certains tests (athlétisme, pratique d'un art, survie dans un milieu, état de choc…) sont des modificateurs de test accompagnés de leur description.
+            La fenêtre du jet les propose en case à cocher : le joueur coche celui qui s'applique. Une capacité « +5 en CHA ou en AGI » porte ainsi une ligne par caractéristique.
+          </p>
+
+          <h3>États infligés</h3>
+          <p class="alinea">
+            La liste « Inflige le(s) statut(s) » des effets supplémentaires propose les états COC2 Asphyxié, Fatigué et Épuisé, et ne propose plus les états COF2 absents du livre
+            (Affaibli, Étourdi, Invalide, Paralysé).
           </p>
 
           <h3>Absence des éléments de magie</h3>
@@ -562,6 +620,12 @@ pages:
               </tr>
             </tbody>
           </table>
+
+          <h3>Réussites critiques</h3>
+          <p class="alinea">
+            Une attaque au contact contre une cible <strong>inconsciente</strong> ou immobilisée est une réussite critique automatique (livre de règles p. 64). Sur une réussite
+            critique, les dommages affichés pour chaque cible de la carte tiennent compte de sa RD, y compris par type de dommages.
+          </p>
 
           <h3>États préjudiciables</h3>
           <p class="alinea">

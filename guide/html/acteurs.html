@@ -53,6 +53,24 @@
     de jet lui propose une case « Affaibli -3 » à cocher ; s'il négocie à la place (test de Charisme), la case n'apparaît pas.
   </div>
 
+  <p class="alinea">
+    L'échelle peut dépasser 20 échelons : sur une rencontre, par les champs base / bonus de la section « Échelle de santé » de la barre latérale (mode Édition) ; sur un
+    personnage, par un modificateur de capacité ou d'effet (sous-type « Attribut », cible « Échelle de santé »). Tous les échelons s'affichent : ils se partagent la largeur du
+    ruban, qui ne défile que si la fenêtre est trop étroite.
+  </p>
+
+  <h3>Réduction des dommages (RD)</h3>
+  <p class="alinea">
+    La barre latérale des fiches Personnage et Rencontre affiche la <strong>RD globale</strong> : pour un personnage, celle des protections retenues (voir « Les Objets »)
+    plus un bonus saisi sur la fiche. En mode Édition, une roue dentée ouvre la fenêtre de la RD par type de dommages (tranchants, perforants, feu, poison…) : une RD contre le
+    feu ne réduit que les dommages de feu. Les cartes de dommages appliquent la RD de chaque cible et affichent un badge pour celle qui a joué.
+  </p>
+  <div class="indications-mj">
+    Le livre de règles COC2 ne connaît que la RD : les résistances (÷2), immunités (×0) et vulnérabilités (×2) du système co2 ne sont pas proposées, ni les types de dommages
+    sacré et nécrotique, ni les qualités d'attaque (magique, argent, fer froid…). Une défense déjà saisie sur un acteur importé reste affichée et appliquée. Un module d'univers
+    peut les rétablir (voir <code>CONFIG.COC2BASE</code>).
+  </div>
+
   <h3>Tranches d'âge et création de personnage</h3>
   <p class="alinea">
     À la création, chaque personnage choisit une tranche d'âge dans l'en-tête de la fiche. Elle fixe le budget de points de capacité de départ ainsi que deux limites purement
@@ -171,7 +189,11 @@
     Seul un Premier rôle peut faire une réussite critique. L'échelle de santé recommandée est indiquée à la sélection de l'archétype ; avec le réglage « Échelles de santé Pulp »,
     elle passe à 4/12/24 échelons pour Figurant/Second rôle/Premier rôle — pour des combats de nervis rapides et un boss plus endurant.
   </p>
-  <p class="alinea">Laissé vide, l'archétype cède la place à la table des créatures, pilotée par la taille (TAI) :</p>
+  <p class="alinea">
+    Laissé vide, l'archétype cède la place à la table des créatures, pilotée par la taille (TAI). La TAI est disponible dans les formules : <code>@tai</code> donne sa valeur, de 1
+    (Minuscule) à 7 (Gigantesque), et <code>@taidm</code> les DM au contact qui lui correspondent (1d6 pour Moyen). Le Piétinement d'une créature s'écrit par exemple
+    <code>@taidm + @for</code>.
+  </p>
   <table class="tableau">
     <tbody>
       <tr class="tableau-titre">

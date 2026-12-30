@@ -23,6 +23,7 @@
 - Compendium, voie de la survie : Explorateur, Baroudeur et Guide donnent +5 aux tests de survie (PER) dans leur milieu hostile
 - Compendium, voie du crime : Cambrioleur donne +5 en INT pour identifier serrures et coffres et analyser les systèmes de sécurité
 - Compendium : les capacités et objets déjà présents sur les personnages et rencontres d'un monde gardent l'ancienne configuration ; il faut les reprendre depuis le compendium pour bénéficier des corrections
+- Guide du module : mis à jour pour la 1.0.0 (Réduction des dommages, échelle de santé au-delà de 20, TAI dans les formules, bonus critique des capacités, portée des armes, champs retirés, actions à activer selon l'arme, bonus de test au choix, états infligés, réussites critiques)
 
 # 0.9.4
 - Rencontre : l'état « Mort » posé quand toute l'échelle de santé est cochée est retiré dès qu'un échelon est décoché ; l'échelle ne reste plus affichée entièrement cochée (#3, #4)
