@@ -34,6 +34,14 @@ system:
           apply: self
           additionalInfos: Arme de contact
           choiceGroup: 0
+        - type: capacity
+          source: Compendium.coc2-base.coc2-objets-sans-description.Item.DXygwDYwEdoUk1GU
+          subtype: combat
+          target: critBonusMelee
+          value: '@agi'
+          apply: self
+          additionalInfos: Arme de contact
+          choiceGroup: 0
       resolvers: []
 effects: []
 sort: 400000

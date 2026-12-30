@@ -34,6 +34,14 @@ system:
           apply: self
           additionalInfos: À mains nues
           choiceGroup: 0
+        - type: capacity
+          source: Compendium.coc2-base.coc2-objets-sans-description.Item.VC4ssV8JEF4cBSFN
+          subtype: combat
+          target: critBonusMelee
+          value: '@agi'
+          apply: self
+          additionalInfos: À mains nues
+          choiceGroup: 0
       resolvers: []
 effects: []
 sort: 400000

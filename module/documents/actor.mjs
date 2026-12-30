@@ -2,7 +2,7 @@ import COActor from "../../../../systems/co2/module/documents/actor.mjs"
 import { getStateSkillBonuses } from "../config/statuses.mjs"
 import { getSecondScaleSkillBonuses } from "../config/second-scale.mjs"
 import { getAgeBracket } from "../config/character.mjs"
-import { MINIMUM_DAMAGE } from "../config/combat.mjs"
+import { MINIMUM_DAMAGE, getCriticalBonusModifiers } from "../config/combat.mjs"
 import { CREATURE_SIZES, getCreatureSize } from "../config/encounters.mjs"
 
 /**
@@ -40,11 +40,14 @@ export default class COC2Actor extends COActor {
    * qui ajoute le BC de la créature à ses dommages quand elle attaque par surprise : sa formule s'écrit
    * `@arme.dmg + @bc`. Sur une véritable réussite critique, le BC ajouté automatiquement au jet vient s'y
    * ajouter une seconde fois, comme le prévoit la capacité.
+   * Les modificateurs de BC de l'acteur (Fin bretteur, Sniper) s'y ajoutent selon le type de la première action
+   * de cette arme ou attaque (contact ou distance).
    * @returns {number} Le bonus critique de référence, 0 si l'acteur n'a ni arme équipée ni attaque
    */
   get referenceCriticalBonus() {
     const source = this.type === "character" ? this.equippedWeapons[0] : this.items.find((item) => item.type === "attack")
-    return source?.system?.criticalBonusValue ?? 0
+    if (!source) return 0
+    return (source.system.criticalBonusValue ?? 0) + getCriticalBonusModifiers(this, source.system.actions?.[0]?.type)
   }
 
   /**

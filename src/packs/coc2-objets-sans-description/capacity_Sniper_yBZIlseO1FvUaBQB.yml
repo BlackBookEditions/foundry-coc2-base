@@ -34,6 +34,14 @@ system:
           apply: self
           additionalInfos: Arme à distance
           choiceGroup: 0
+        - type: capacity
+          source: Compendium.coc2-base.coc2-objets-sans-description.Item.yBZIlseO1FvUaBQB
+          subtype: combat
+          target: critBonusRanged
+          value: '@per'
+          apply: self
+          additionalInfos: Arme à distance
+          choiceGroup: 0
       resolvers: []
 effects: []
 sort: 400000

@@ -237,6 +237,10 @@
       "empty": "Aucune note de version disponible.",
       "dontShowAgain": "Ne plus afficher les notes de ces versions",
       "dontShowAgainHint": "Cette fenêtre ne s'ouvrira plus pour les versions affichées ici. Elle réapparaîtra à la prochaine mise à jour du module, avec les seules nouveautés de celle-ci."
+    },
+    "modifier": {
+      "critBonusMelee": "Bonus critique (contact)",
+      "critBonusRanged": "Bonus critique (distance)"
     }
   }
 }

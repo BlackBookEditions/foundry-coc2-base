@@ -34,15 +34,43 @@ export function computeAutoCriticalBonus(formula) {
 
 /**
  * Bonus critique effectif d'une attaque : la valeur saisie sur l'item si elle est renseignée, sinon
- * le calcul automatique à partir de la formule de dommages.
+ * le calcul automatique à partir de la formule de dommages, plus les modificateurs de BC de l'acteur
+ * pour le type d'action (cf. CRITICAL_BONUS_TARGETS).
  * Le champ n'existe que sur les armes et les attaques (cf. COC2EquipmentData et COC2AttackData) ;
  * toute autre source de dommages (capacité, mains nues) retombe sur le calcul automatique.
  * @param {COItem} item L'item à l'origine de l'attaque
  * @param {string} damageFormula La formule de dommages de base, dés intacts
+ * @param {string} [actionType] Type de l'action (melee, ranged), qui choisit les modificateurs de BC
  * @returns {number} Le bonus critique à ajouter aux dommages
  */
-export function getCriticalBonus(item, damageFormula) {
+export function getCriticalBonus(item, damageFormula, actionType) {
   const declared = item?.system?.criticalBonus
-  if (Number.isFinite(declared)) return declared
-  return computeAutoCriticalBonus(damageFormula)
+  const base = Number.isFinite(declared) ? declared : computeAutoCriticalBonus(damageFormula)
+  return base + getCriticalBonusModifiers(item?.actor, actionType)
+}
+
+/**
+ * Cibles de modificateur de combat qui augmentent le bonus critique, l'une au contact, l'autre à distance (#14) :
+ * Fin bretteur ajoute son AGI au BC des armes de contact, Sniper sa PER au BC des armes à distance.
+ * Injectées dans game.system.CONST.MODIFIERS_TARGET au hook init (cf. system-patch.mjs).
+ */
+export const CRITICAL_BONUS_TARGETS = {
+  critBonusMelee: { id: "critBonusMelee", label: "COC2BASE.modifier.critBonusMelee", subtype: "combat" },
+  critBonusRanged: { id: "critBonusRanged", label: "COC2BASE.modifier.critBonusRanged", subtype: "combat" },
+}
+
+/** Cible de modificateur du BC selon le type d'action (melee, ranged) ; aucune pour les autres types. */
+const CRITICAL_BONUS_TARGET_BY_ACTION_TYPE = { melee: "critBonusMelee", ranged: "critBonusRanged" }
+
+/**
+ * Total des modificateurs de BC de l'acteur pour un type d'action. Les modificateurs temporaires ou activables
+ * ne comptent que lorsqu'ils sont actifs, comme tous les modificateurs de combat du système.
+ * @param {COActor} actor      L'acteur qui attaque
+ * @param {string} actionType  Type de l'action : melee ou ranged
+ * @returns {number} Le bonus à ajouter au BC de l'arme, 0 sans acteur ni modificateur
+ */
+export function getCriticalBonusModifiers(actor, actionType) {
+  const target = CRITICAL_BONUS_TARGET_BY_ACTION_TYPE[actionType]
+  if (!actor || !target) return 0
+  return actor.system.computeTotalModifiersByTarget(actor.system.combatModifiers, target).total ?? 0
 }

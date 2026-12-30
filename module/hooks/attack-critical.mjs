@@ -22,7 +22,7 @@ export function onPostRollAttack(item, options, rolls) {
 
   // options.damageFormula est figé avant l'ajout des modificateurs de dommages et des options tactiques :
   // c'est la formule de base de l'arme, dés intacts, dont le BC ne doit dépendre que des dés (LdR).
-  const bc = getCriticalBonus(item, options.damageFormula)
+  const bc = getCriticalBonus(item, options.damageFormula, options.actionType)
   if (bc <= 0) return
 
   const damageRoll = rolls[1]

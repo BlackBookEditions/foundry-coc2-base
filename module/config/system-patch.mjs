@@ -1,6 +1,7 @@
 import { addResolverStatuses, buildStatusEffects } from "./statuses.mjs"
 import { COC2_SIZE_LABELS } from "./encounters.mjs"
 import { FEATURE_SUBTYPES_COC2 } from "./items.mjs"
+import { CRITICAL_BONUS_TARGETS } from "./combat.mjs"
 
 /*
  * Ce que le module injecte dans l'espace du système (`game.system.CONST` et `CONFIG`) au hook init :
@@ -115,6 +116,10 @@ export function patchSystemConstants() {
   // En COC2, une cible immobilisée subit un critique automatique au contact. Le « bout portant »
   // reste arbitré manuellement : le moteur ne force ici que les actions explicitement de type melee.
   game.system.CONST.statusRules.incomingAttack.immobilized = { automaticCritical: ["melee"] }
+
+  // Bonus critique : cibles de modificateur au contact et à distance, pour les capacités qui l'augmentent.
+  // Complété en place : le champ target des modificateurs valide ses valeurs sur cet objet (choices).
+  Object.assign(game.system.CONST.MODIFIERS_TARGET, CRITICAL_BONUS_TARGETS)
 
   // Domaines et traits distinctifs : nouveaux sous-types de features proposés dans la fiche feature
   Object.assign(game.system.CONST.FEATURE_SUBTYPE, FEATURE_SUBTYPES_COC2)
