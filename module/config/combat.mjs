@@ -31,7 +31,9 @@ export function computeAutoCriticalBonus(formula) {
 /**
  * Bonus critique effectif d'une attaque : la valeur saisie sur l'item si elle est renseignée, sinon
  * le calcul automatique à partir de la formule de dommages, plus les modificateurs de BC de l'acteur
- * pour le type d'action (cf. CRITICAL_BONUS_TARGETS).
+ * pour le type d'action (cf. CRITICAL_BONUS_TARGETS). Un BC saisi à 0 désigne une arme qui n'en a pas : les
+ * explosifs, boulets de canon et missiles n'infligent pas de bonus critique (LdR p. 89 et 94), et les
+ * modificateurs de l'acteur (Sniper) ne leur en donnent pas non plus.
  * Le champ n'existe que sur les armes et les attaques (cf. COC2EquipmentData et COC2AttackData) ;
  * toute autre source de dommages (capacité, mains nues) retombe sur le calcul automatique.
  * @param {COItem} item L'item à l'origine de l'attaque
@@ -41,6 +43,8 @@ export function computeAutoCriticalBonus(formula) {
  */
 export function getCriticalBonus(item, damageFormula, actionType) {
   const declared = item?.system?.criticalBonus
+  // BC saisi à 0 : arme sans bonus critique (armes à aire d'effet, LdR p. 89 et 94), modificateurs compris
+  if (declared === 0) return 0
   const base = Number.isFinite(declared) ? declared : computeAutoCriticalBonus(damageFormula)
   return base + getCriticalBonusModifiers(item?.actor, actionType)
 }

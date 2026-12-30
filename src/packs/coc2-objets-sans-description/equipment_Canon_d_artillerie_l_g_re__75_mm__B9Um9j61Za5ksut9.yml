@@ -7,6 +7,7 @@ system:
   description: <p>Livre des règles page 94</p>
   subtype: weapon
   martialCategory: distanceLourde
+  criticalBonus: 0
   damagetype: slashing
   price:
     value: 30000

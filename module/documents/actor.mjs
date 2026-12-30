@@ -46,7 +46,7 @@ export default class COC2Actor extends COActor {
    */
   get referenceCriticalBonus() {
     const source = this.type === "character" ? this.equippedWeapons[0] : this.items.find((item) => item.type === "attack")
-    if (!source) return 0
+    if (!source || source.system.criticalBonus === 0) return 0
     return (source.system.criticalBonusValue ?? 0) + getCriticalBonusModifiers(this, source.system.actions?.[0]?.type)
   }
 

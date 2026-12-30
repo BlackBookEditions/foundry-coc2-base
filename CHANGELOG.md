@@ -8,6 +8,7 @@
 - Critique automatique : une attaque au contact contre une cible inconsciente est une réussite critique automatique, comme contre une cible immobilisée (LdR p. 64)
 - Dommages : le minimum de 1 DM avant la RD est désormais appliqué par le système co2 3.0.0, la surcharge du module est retirée
 - Cartes de chat : sur une réussite critique, les dommages affichés pour chaque cible tiennent compte de la RD par type, des résistances, immunités et vulnérabilités, avec leurs badges
+- Armes à aire d'effet : les explosifs, le lance-grenade, le lance-roquette et le canon d'artillerie n'infligent plus de bonus critique (LdR p. 89 et 94) ; un BC saisi à 0 sur une arme n'est plus augmenté par les capacités
 
 # 0.9.4
 - Rencontre : l'état « Mort » posé quand toute l'échelle de santé est cochée est retiré dès qu'un échelon est décoché ; l'échelle ne reste plus affichée entièrement cochée (#3, #4)

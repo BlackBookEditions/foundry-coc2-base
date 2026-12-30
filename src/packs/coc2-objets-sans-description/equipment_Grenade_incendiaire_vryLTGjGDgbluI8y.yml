@@ -7,6 +7,7 @@ system:
   description: <p>Livre des règles page 95</p>
   subtype: weapon
   martialCategory: explosif
+  criticalBonus: 0
   damagetype: slashing
   price:
     value: 50
