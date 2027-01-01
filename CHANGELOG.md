@@ -1,3 +1,6 @@
+# 1.0.1
+- Caractéristiques supérieures : un dé bonus donné par une capacité ne marque plus la caractéristique comme supérieure et ne compte plus deux fois au jet ; un dé malus l'annule donc bien. L'astérisque reste affiché
+
 # 1.0.0
 - Nécessite la version 3.0.0 du système co2
 - Fiches de personnage et de rencontre : la barre latérale affiche le bloc des défenses de co2 3.0.0, réduit à la RD globale et par type, modifiable depuis la fiche ; le Déplacement prend place à droite de la CG

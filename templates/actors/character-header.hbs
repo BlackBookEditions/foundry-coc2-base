@@ -55,7 +55,7 @@
         <div class="ability-id draggable" data-roll-target="{{id}}" data-tooltip="{{localize (concat 'CO.abilities.long.' id)}}" data-tooltip-direction="UP">
           {{localize (concat "CO.abilities.short." id)}}
           {{#unless ../viewLimited}}
-            {{#if ability.superior}}<i class="fas fa-asterisk"></i>{{/if}}
+            {{#if (or ability.superior ability.hasBonusDice)}}<i class="fas fa-asterisk"></i>{{/if}}
             {{!-- Encombrement des protections : marqueur discret, sans chiffre accolé à la valeur. Le malus
                   porte sur les TESTS d'AGI, pas sur la caractéristique — le tooltip le dit explicitement. --}}
             {{#if (eq id "agi")}}

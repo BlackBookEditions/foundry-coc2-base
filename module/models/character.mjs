@@ -184,11 +184,8 @@ export default class COC2CharacterData extends CharacterData {
       const bonuses = Object.values(ability.bonuses).reduce((prev, curr) => prev + curr)
       const abilityModifiers = this.computeTotalModifiersByTarget(this.abilityModifiers, key)
 
-      // Prise en compte d'un modifier qui donne un dé bonus
-      if (this.bonusDiceModifiers) {
-        const bonusDice = this.bonusDiceModifiers.find((m) => m.target === key)
-        if (bonusDice) ability.superior = true
-      }
+      // Dé bonus donné par un modificateur, pour l'affichage. Distinct de `superior`, trait coché sur la fiche : le jet compte chaque source une fois
+      ability.hasBonusDice = this.bonusDiceModifiers.some((m) => m.target === key)
 
       ability.modifiers = abilityModifiers.total
       ability.value = ability.base + bonuses + ability.modifiers
